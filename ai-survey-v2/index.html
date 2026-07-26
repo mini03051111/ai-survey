@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 使用調查｜大家的 AI 足跡</title>
-<meta name="description" content="五個小問題，看看大家實際上都怎麼用 AI。填完還能馬上看到大家的統計結果。">
+<title>AI 使用診斷｜大家的 AI 足跡</title>
+<meta name="description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="大家的 AI 足跡｜AI 使用調查">
-<meta property="og:description" content="五個小問題，看看大家實際上都怎麼用 AI。填完還能馬上看到大家的統計結果。">
+<meta property="og:title" content="大家的 AI 足跡｜AI 使用診斷">
+<meta property="og:description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
 <meta property="og:image" content="./og-image.png">
 <meta property="og:url" content="https://mini03051111.github.io/ai-survey/ai-survey-v2/">
 <meta property="og:locale" content="zh_TW">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="大家的 AI 足跡｜AI 使用調查">
-<meta name="twitter:description" content="五個小問題，看看大家實際上都怎麼用 AI。">
+<meta name="twitter:title" content="大家的 AI 足跡｜AI 使用診斷">
+<meta name="twitter:description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
 <meta name="twitter:image" content="./og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -302,6 +302,22 @@
   .stats-head p{color:var(--muted); font-size:13.5px; margin:0;}
   .stats-head .total{font-family:'Fredoka',sans-serif; font-weight:700; color:var(--apricot-deep);}
 
+  .diagnosis-card{
+    background:linear-gradient(135deg, #FFFDF8 0%, #FBE3C8 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    margin:0 0 26px;
+    box-shadow:0 10px 24px -14px rgba(74,64,54,0.18);
+  }
+  .diagnosis-card .eyebrow{margin:0 0 10px; background:var(--sage-soft); color:#5C7566;}
+  .diagnosis-card h3{font-size:19px; font-weight:900; margin:0 0 8px; line-height:1.45;}
+  .diagnosis-card p{font-size:14px; line-height:1.7; margin:0;}
+  .diagnosis-card .diagnosis-intro{color:var(--muted); margin-bottom:16px;}
+  .next-step{background:var(--paper); border:1px dashed var(--apricot); border-radius:14px; padding:15px 16px;}
+  .next-step strong{display:block; font-size:13px; color:var(--apricot-deep); margin-bottom:5px;}
+  .next-step p{font-size:13.5px;}
+
   .stats-controls{
     display:flex;
     align-items:center;
@@ -437,11 +453,11 @@
     </div>
     <span class="eyebrow num">親身測試．真實回饋</span>
     <h1>大家的 <span class="accent">AI 足跡</span> 🌿</h1>
-    <p class="sub">五個小問題，看看大家實際上都怎麼用 AI</p>
+    <p class="sub">六個小問題，看見自己的 AI 使用階段與下一步</p>
   </header>
 
   <div id="questionnaireSection">
-    <p class="progress-note num" id="progressNote">已完成 0 / 5</p>
+    <p class="progress-note num" id="progressNote">已完成 0 / 6</p>
 
     <form id="surveyForm" class="trail"></form>
 
@@ -483,6 +499,8 @@
       <span class="updated-note num" id="updatedNote"></span>
       <button type="button" class="refresh-btn" id="refreshStatsBtn">↻ 重新整理</button>
     </div>
+
+    <div class="diagnosis-card" id="diagnosisCard" aria-live="polite"></div>
 
     <div class="filter-row" id="filterRow" style="display:none;">
       <label for="ageFilter">依年齡層篩選：</label>
@@ -717,6 +735,46 @@ function checkComplete(){
   formNoteText.textContent = allAnswered ? '準備好了，送出吧！' : '請完成所有題目後即可送出';
 }
 
+const STAGE_GUIDANCE = {
+  '完全沒用過': { name: '起步探索期', intro: '你現在最需要的不是下載更多工具，而是先完成一次小而具體的 AI 協作。' },
+  '聽過、偶爾點開看看': { name: '起步探索期', intro: '你已經跨出第一步。下一步是把偶爾試用，變成一個能重複使用的小習慣。' },
+  '會用基本功能（聊天、問問題）': { name: '任務協作期', intro: '你已經會問問題；下一步是練習把一件完整任務交代給 AI。' },
+  '常用，會調整 prompt 得到更好結果': { name: '流程整合期', intro: '你不只會使用，已開始知道怎麼調整。下一步是讓 AI 參與一段可重複的流程。' },
+  '深度使用者／會串接工具或寫程式操作 AI': { name: '系統設計期', intro: '你已具備實作能力。下一步的重點不是多做功能，而是把成功標準與人工介入點設計清楚。' }
+};
+
+const BLOCKER_ACTIONS = {
+  '不知道從哪開始': '選一件今天原本就要做的小事，例如整理一段會議筆記或改寫一封信；這週用同一個 AI 工具完成 3 次。',
+  '不知道怎麼問才有效': '拿一個真實任務，補齊「背景、目的、輸出格式、檢查標準」四件事，再請 AI 產出第一版。',
+  '答案不夠準確／不知道怎麼判斷': '找一個 AI 回答，用「來源、數字、假設、例外」四項逐一核對；先練習驗收，不急著追求更複雜的工具。',
+  '不知道如何放進工作或生活流程': '挑一件每週重複發生的工作，寫下「資料整理 → 初稿 → 人工確認」三步，先只把其中一步交給 AI。',
+  '工具太多，不知道怎麼選': '本週只選一個你已經能登入的工具，圍繞同一個小任務連續使用 3 次；先累積使用經驗，再比較工具。',
+  '沒有時間練習': '先不要排完整課程。每天保留 15 分鐘，直接拿當天正在做的一件事和 AI 一起完成。'
+};
+
+const DEFAULT_ACTIONS = {
+  '起步探索期': '選一件日常小事，連續 3 次請 AI 協助完成，記下哪一次最有幫助。',
+  '任務協作期': '把一封信、一次整理或一份筆記，改用「背景、目的、格式、標準」交代給 AI。',
+  '流程整合期': '拆解一項每週重複工作，標出可以交給 AI 的一步，以及你必須親自驗收的一步。',
+  '系統設計期': '挑一個自動化構想，先寫下成功標準、例外情境與人工確認點，再決定要不要開發。'
+};
+
+function getDiagnosis(){
+  const familiarity = (answers.familiarity || [])[0] || '聽過、偶爾點開看看';
+  const stage = STAGE_GUIDANCE[familiarity] || STAGE_GUIDANCE['聽過、偶爾點開看看'];
+  const blocker = (answers.blocker || []).find(item => BLOCKER_ACTIONS[item]);
+  return { stage: stage.name, intro: stage.intro, action: blocker ? BLOCKER_ACTIONS[blocker] : DEFAULT_ACTIONS[stage.name] };
+}
+
+function renderDiagnosis(){
+  const diagnosis = getDiagnosis();
+  document.getElementById('diagnosisCard').innerHTML = `
+    <span class="eyebrow num">你的 AI 使用診斷</span>
+    <h3>你目前在「${diagnosis.stage}」</h3>
+    <p class="diagnosis-intro">${diagnosis.intro}</p>
+    <div class="next-step"><strong>🌱 這週只做這一件事</strong><p>${diagnosis.action}</p></div>`;
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
@@ -742,6 +800,7 @@ form.addEventListener('submit', async (e) => {
     }
     formNoteText.textContent = '統計結果整理中...';
     await fetchAndRenderStats();
+    renderDiagnosis();
     loaderMascot.classList.remove('show');
     document.getElementById('questionnaireSection').style.display = 'none';
     document.getElementById('statsSection').classList.add('show');
@@ -849,11 +908,8 @@ function populateShareCard(nickname){
   const displayName = (nickname || '').trim();
   const heading = displayName ? `嗨，${escapeHtml(displayName)} 的 AI 使用剖繪` : '我的 AI 使用剖繪';
 
-  const improveVals = answers['improve'] || [];
-  const firstImprove = improveVals.find(v => v !== '其他') || (otherText['improve'] ? `其他：${otherText['improve']}` : '');
-  const takeaway = firstImprove
-    ? `🌱 下一步，試著練習「${firstImprove}」，你已經知道方向了`
-    : `🌱 填完這五題，你已經比昨天更了解自己怎麼用 AI`;
+  const diagnosis = getDiagnosis();
+  const takeaway = `🌱 ${diagnosis.stage}：${diagnosis.action}`;
 
   document.getElementById('shareCardTemplate').innerHTML = `
     <div style="display:flex; justify-content:center; margin-bottom:8px;">
