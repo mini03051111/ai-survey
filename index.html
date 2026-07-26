@@ -1,705 +1,1004 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 使用習慣調查</title>
+<title>AI 使用診斷｜大家的 AI 足跡</title>
+<meta name="description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="大家的 AI 足跡｜AI 使用診斷">
+<meta property="og:description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
+<meta property="og:image" content="./og-image.png">
+<meta property="og:url" content="https://mini03051111.github.io/ai-survey/ai-survey-v2/">
+<meta property="og:locale" content="zh_TW">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大家的 AI 足跡｜AI 使用診斷">
+<meta name="twitter:description" content="六個小問題，看看你現在怎麼用 AI，並帶走一個本週可以開始的下一步。">
+<meta name="twitter:image" content="./og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1a1a2e;
-    --ink-soft: #4a4a6a;
-    --ink-muted: #8888aa;
-    --accent: #6c63ff;
-    --accent-light: #ede9ff;
-    --accent-mid: #a89bff;
-    --surface: #ffffff;
-    --bg: #f6f5ff;
-    --border: #e2dfff;
-    --success: #22c55e;
-    --radius: 12px;
+  :root{
+    --cream:#FBF3E7;
+    --paper:#FFFDF8;
+    --apricot:#F3A263;
+    --apricot-soft:#FBE3C8;
+    --apricot-deep:#D97F45;
+    --sage:#8FA998;
+    --sage-soft:#E4ECE3;
+    --ink:#4A4036;
+    --muted:#A69A87;
+    --line:#EADFC9;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    min-height:100vh;
+    padding:48px 16px 80px;
+  }
+  .num{font-family:'Fredoka','Noto Sans TC',sans-serif;}
+
+  .wrap{max-width:680px; margin:0 auto;}
+
+  /* header */
+  header{text-align:center; margin-bottom:14px; position:relative;}
+  .mascot{display:flex; justify-content:center; margin-bottom:6px;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Fredoka',sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--apricot-deep);
+    background:var(--apricot-soft);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  h1{
+    font-size:28px;
+    font-weight:900;
+    margin:0 0 10px;
+    line-height:1.4;
+  }
+  h1 .accent{color:var(--apricot-deep);}
+  header p.sub{
+    color:var(--muted);
+    font-size:14px;
+    margin:0;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .progress-note{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin:0 0 26px;
+  }
+  .progress-note .num{color:var(--apricot-deep); font-weight:600;}
 
-  body {
-    font-family: 'Noto Sans TC', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem;
+  /* trail */
+  .trail{position:relative;}
+  .trail::before{
+    content:"";
+    position:absolute;
+    left:23px; top:8px; bottom:8px;
+    width:2px;
+    background-image:linear-gradient(var(--line) 60%, transparent 0%);
+    background-size:2px 12px;
+    background-repeat:repeat-y;
   }
 
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
+  .qcard{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 22px 66px;
+    margin-bottom:20px;
+    box-shadow:0 10px 24px -14px rgba(74,64,54,0.18);
+  }
+  .doodle-leaf{
+    position:absolute;
+    top:14px;
+    right:14px;
+    opacity:0.9;
+  }
+  .badge{
+    position:absolute;
+    left:8px; top:26px;
+    width:32px; height:32px;
+    border-radius:50%;
+    background:var(--apricot);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    box-shadow:0 4px 10px -2px rgba(217,127,69,0.5);
+  }
+  .kicker{
+    font-size:12px;
+    color:var(--sage);
+    font-weight:700;
+    letter-spacing:0.04em;
+    margin:0 0 6px;
+  }
+  .qtext{
+    font-size:17px;
+    font-weight:700;
+    margin:0 0 4px;
+    line-height:1.5;
+  }
+  .qhint{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 16px;
   }
 
-  /* Header */
-  .header {
-    text-align: center;
-    margin-bottom: 2.5rem;
+  .options{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt{
+    border:1.5px solid var(--line);
+    background:var(--cream);
+    color:var(--ink);
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-family:inherit;
+    cursor:pointer;
+    transition:background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .opt:hover{border-color:var(--sage);}
+  .opt:active{transform:scale(0.97);}
+  .opt.selected{
+    background:var(--apricot);
+    border-color:var(--apricot);
+    color:#fff;
+    font-weight:500;
+  }
+  .opt:focus-visible{outline:2px solid var(--sage); outline-offset:2px;}
+
+  .otherbox{margin-top:10px; display:none;}
+  .otherbox.show{display:block;}
+  .otherbox input{
+    width:100%;
+    padding:10px 14px;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    background:var(--cream);
+    font-family:inherit;
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .otherbox input:focus{outline:2px solid var(--sage); border-color:var(--sage);}
+
+  /* submit */
+  .submit-row{text-align:center; margin:34px 0 8px;}
+  .btn{
+    font-family:'Fredoka','Noto Sans TC',sans-serif;
+    font-size:16px;
+    font-weight:600;
+    padding:14px 36px;
+    border-radius:999px;
+    border:none;
+    background:var(--apricot);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 10px 20px -8px rgba(217,127,69,0.55);
+    transition:filter .2s ease, transform .12s ease, opacity .2s ease;
+  }
+  .btn:hover:not(:disabled){filter:brightness(1.05);}
+  .btn:active:not(:disabled){transform:scale(0.98);}
+  .btn:disabled{opacity:0.4; cursor:not-allowed; box-shadow:none;}
+  .btn:focus-visible{outline:2px solid var(--sage); outline-offset:3px;}
+  .form-note{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:10px;
+    min-height:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .hint-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--sage);
+    margin:4px 0 0;
   }
 
-  .header-badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    background: var(--accent-light);
-    border-radius: 999px;
-    padding: 4px 14px;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
+  .loader-mascot{
+    display:none;
+    width:22px; height:22px;
+  }
+  .loader-mascot.show{
+    display:inline-block;
+    animation:bounce-spin 0.9s ease-in-out infinite;
+  }
+  @keyframes bounce-spin{
+    0%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-6px) rotate(180deg);}
+    100%{transform:translateY(0) rotate(360deg);}
   }
 
-  .header h1 {
-    font-size: clamp(24px, 5vw, 36px);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--ink);
-    margin-bottom: 0.75rem;
+  /* nickname modal */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(74,64,54,0.35);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{
+    background:var(--paper);
+    border-radius:24px;
+    border:1px solid var(--line);
+    padding:28px 26px;
+    max-width:320px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 20px 40px -18px rgba(74,64,54,0.35);
+  }
+  .modal-box h3{font-size:16px; font-weight:900; margin:8px 0 6px;}
+  .modal-box p{font-size:12.5px; color:var(--muted); margin:0 0 16px;}
+  .modal-box input{
+    width:100%;
+    padding:11px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--cream);
+    font-family:inherit;
+    font-size:14px;
+    color:var(--ink);
+    text-align:center;
+    margin-bottom:16px;
+  }
+  .modal-box input:focus{outline:2px solid var(--sage); border-color:var(--sage);}
+  .modal-actions{display:flex; gap:10px; justify-content:center;}
+
+  .btn-secondary{
+    font-family:'Fredoka','Noto Sans TC',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:999px;
+    border:1.5px solid var(--apricot);
+    background:var(--paper);
+    color:var(--apricot-deep);
+    cursor:pointer;
+    transition:background .18s ease;
+  }
+  .btn-secondary:hover{background:var(--apricot-soft);}
+  .btn-secondary:focus-visible{outline:2px solid var(--sage); outline-offset:2px;}
+
+  /* stats */
+  #statsSection{display:none; margin-top:56px;}
+  #statsSection.show{display:block; animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .stats-head{text-align:center; margin-bottom:20px;}
+  .stats-head .eyebrow{background:var(--sage-soft); color:#5C7566;}
+  .thanks-note{
+    font-size:14px;
+    font-weight:700;
+    color:var(--apricot-deep);
+    margin:0 0 12px;
+  }
+  .stats-head h2{font-size:22px; font-weight:900; margin:0 0 6px;}
+  .stats-head p{color:var(--muted); font-size:13.5px; margin:0;}
+  .stats-head .total{font-family:'Fredoka',sans-serif; font-weight:700; color:var(--apricot-deep);}
+
+  .diagnosis-card{
+    background:linear-gradient(135deg, #FFFDF8 0%, #FBE3C8 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    margin:0 0 26px;
+    box-shadow:0 10px 24px -14px rgba(74,64,54,0.18);
+  }
+  .diagnosis-card .eyebrow{margin:0 0 10px; background:var(--sage-soft); color:#5C7566;}
+  .diagnosis-card h3{font-size:19px; font-weight:900; margin:0 0 8px; line-height:1.45;}
+  .diagnosis-card p{font-size:14px; line-height:1.7; margin:0;}
+  .diagnosis-card .diagnosis-intro{color:var(--muted); margin-bottom:16px;}
+  .next-step{background:var(--paper); border:1px dashed var(--apricot); border-radius:14px; padding:15px 16px;}
+  .next-step strong{display:block; font-size:13px; color:var(--apricot-deep); margin-bottom:5px;}
+  .next-step p{font-size:13.5px;}
+
+  .stats-controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .updated-note{font-size:12px; color:var(--muted);}
+  .refresh-btn{
+    font-family:'Fredoka',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1.5px solid var(--sage);
+    background:var(--paper);
+    color:#5C7566;
+    cursor:pointer;
+  }
+  .refresh-btn:hover{background:var(--sage-soft);}
+  .refresh-btn:focus-visible{outline:2px solid var(--sage); outline-offset:2px;}
+
+  .filter-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:24px;
+    font-size:13px;
+    flex-wrap:wrap;
+  }
+  .filter-row select{
+    font-family:inherit;
+    font-size:13px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .filter-row select:focus-visible{outline:2px solid var(--sage);}
+
+  .stat-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-bottom:16px;
+  }
+  .stat-card h3{
+    font-size:14.5px;
+    font-weight:700;
+    margin:0 0 14px;
   }
 
-  .header p {
-    font-size: 15px;
-    color: var(--ink-soft);
-    line-height: 1.6;
+  .pie-wrap{display:flex; align-items:center; gap:24px; flex-wrap:wrap;}
+  .pie{
+    width:132px; height:132px;
+    border-radius:50%;
+    flex:0 0 auto;
+    background:var(--sage-soft);
+  }
+  .pie-legend{flex:1 1 160px; display:flex; flex-direction:column; gap:9px;}
+  .legend-row{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink);}
+  .legend-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
+  .legend-row .pct{margin-left:auto; font-family:'Fredoka',sans-serif; font-weight:600; color:var(--apricot-deep);}
+
+  .bar-row{margin-bottom:12px;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-label{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink); margin-bottom:5px;}
+  .bar-label .pct{color:var(--apricot-deep); font-family:'Fredoka',sans-serif; font-weight:600;}
+  .bar-track{background:var(--sage-soft); border-radius:999px; height:10px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--apricot); border-radius:999px; width:0%; transition:width .6s ease;}
+
+  .other-list{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);}
+  .other-list-title{font-size:12px; color:var(--sage); font-weight:700; margin:0 0 8px;}
+  .other-list ul{margin:0; padding-left:18px; font-size:12.5px; color:var(--ink);}
+  .other-list li{margin-bottom:4px;}
+
+  .status-msg{text-align:center; font-size:13px; color:var(--sage); margin-top:14px;}
+  .status-msg.error{color:#C0674A;}
+
+  .share-row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:28px 0 8px;
+  }
+  .card-result{text-align:center; margin-top:16px;}
+  .card-result img{max-width:100%; border-radius:16px; border:1px solid var(--line);}
+  .card-result a{display:inline-block; margin-top:10px;}
+
+  .share-card-template{
+    position:absolute;
+    left:-9999px;
+    top:0;
+    width:300px;
+    padding:22px 20px;
+    background:#FFFDF8;
+    border-radius:20px;
+    border:1px solid #EADFC9;
   }
 
-  /* Nav tabs */
-  .nav {
-    display: flex;
-    gap: 4px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 4px;
-    margin-bottom: 2rem;
+  @media (max-width:480px){
+    .qcard{padding:22px 18px 18px 56px;}
+    .badge{left:6px; top:22px; width:28px; height:28px; font-size:12.5px;}
+    .trail::before{left:19px;}
+    h1{font-size:23px;}
+    .pie-wrap{flex-direction:column; align-items:flex-start;}
   }
 
-  .nav-btn {
-    flex: 1;
-    padding: 8px;
-    border: none;
-    background: transparent;
-    color: var(--ink-muted);
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .nav-btn.active {
-    background: var(--accent);
-    color: white;
-  }
-
-  /* Card */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .question-num {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .question-label {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 1.25rem;
-    line-height: 1.4;
-  }
-
-  /* Radio options */
-  .options-grid {
-    display: grid;
-    gap: 8px;
-  }
-
-  .options-grid.cols-2 {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .option-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 14px;
-    color: var(--ink-soft);
-    user-select: none;
-  }
-
-  .option-label:hover {
-    border-color: var(--accent-mid);
-    background: var(--accent-light);
-    color: var(--ink);
-  }
-
-  .option-label input {
-    accent-color: var(--accent);
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-
-  .option-label:has(input:checked) {
-    border-color: var(--accent);
-    background: var(--accent-light);
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  /* Submit button */
-  .submit-btn {
-    width: 100%;
-    padding: 14px;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: var(--radius);
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 1rem;
-    transition: all 0.15s;
-    letter-spacing: 0.02em;
-  }
-
-  .submit-btn:hover { background: #5a51ee; transform: translateY(-1px); }
-  .submit-btn:active { transform: translateY(0); }
-  .submit-btn:disabled { background: var(--ink-muted); cursor: not-allowed; transform: none; }
-
-  /* Thank you state */
-  .thank-you {
-    text-align: center;
-    padding: 3rem 2rem;
-  }
-
-  .check-circle {
-    width: 64px;
-    height: 64px;
-    background: #dcfce7;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.25rem;
-    font-size: 28px;
-  }
-
-  .thank-you h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-  .thank-you p { color: var(--ink-soft); font-size: 15px; margin-bottom: 1.5rem; }
-
-  .see-results-btn {
-    padding: 10px 24px;
-    background: transparent;
-    border: 1.5px solid var(--accent);
-    color: var(--accent);
-    border-radius: var(--radius);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .see-results-btn:hover { background: var(--accent-light); }
-
-  /* Results page */
-  .results-header {
-    margin-bottom: 1.5rem;
-  }
-
-  .results-header h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-  .results-header p { font-size: 14px; color: var(--ink-muted); }
-
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .stat-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .bar-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .bar-label {
-    font-size: 13px;
-    color: var(--ink-soft);
-    min-width: 110px;
-    flex-shrink: 0;
-  }
-
-  .bar-track {
-    flex: 1;
-    height: 8px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 999px;
-    transition: width 0.6s ease;
-  }
-
-  .bar-count {
-    font-size: 12px;
-    color: var(--ink-muted);
-    min-width: 30px;
-    text-align: right;
-  }
-
-  .total-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    margin-bottom: 1.5rem;
-  }
-
-  .loading {
-    text-align: center;
-    padding: 3rem;
-    color: var(--ink-muted);
-    font-size: 15px;
-  }
-
-  .error-msg {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #b91c1c;
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    font-size: 14px;
-    margin-bottom: 1rem;
-  }
-
-  /* ── 設定提示區 ── */
-  .setup-notice {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    font-size: 13px;
-    color: #92400e;
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-  }
-  .setup-notice strong { font-weight: 600; }
-  .setup-notice code {
-    background: #fef3c7;
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: monospace;
-  }
-
-  /* Pie chart */
-  .pie-wrap {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-
-  .pie-svg {
-    flex-shrink: 0;
-  }
-
-  .pie-legend {
-    flex: 1;
-    min-width: 140px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .pie-legend-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-
-  .pie-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .pie-legend-label { flex: 1; }
-  .pie-legend-count { font-weight: 600; color: var(--ink); }
-
-  @media (max-width: 500px) {
-    .options-grid.cols-2 { grid-template-columns: 1fr; }
-    .card { padding: 1.25rem; }
-    .pie-wrap { flex-direction: column; align-items: flex-start; }
+  @media (prefers-reduced-motion: reduce){
+    #statsSection.show{animation:none;}
+    .opt, .btn, .btn-secondary, .bar-fill{transition:none;}
   }
 </style>
 </head>
 <body>
-<div class="container">
 
-  <div class="header">
-    <span class="header-badge">2 分鐘完成</span>
-    <h1>你怎麼用 AI？</h1>
-    <p>看看大家的 AI 使用現況，<br>結果公開透明，填完即可查看。</p>
-  </div>
-
-  <div class="nav">
-    <button class="nav-btn active" id="tab-survey" onclick="showTab('survey')">填寫問卷</button>
-    <button class="nav-btn" id="tab-results" onclick="showTab('results')">查看結果</button>
-  </div>
-
-  <!-- ===== SURVEY ===== -->
-  <div id="view-survey">
-
-    <!-- 提示：尚未設定時顯示 -->
-    <div class="setup-notice" id="setup-notice">
-      ⚙️ <strong>設定提醒：</strong>請將下方 <code>SCRIPT_URL</code> 換成你的 Google Apps Script 網址，才能正確儲存資料。
-      <a href="#" onclick="alert('步驟見 README：\n1. 建 Google Sheets\n2. 貼上 Apps Script 程式碼\n3. 部署為網路應用程式\n4. 複製網址貼回此處')">查看設定步驟</a>
+<div class="wrap">
+  <header>
+    <div class="mascot" aria-hidden="true">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <ellipse cx="36" cy="40" rx="26" ry="24" fill="var(--apricot-soft)" stroke="var(--apricot)" stroke-width="2"/>
+        <circle cx="27" cy="38" r="3" fill="var(--ink)"/>
+        <circle cx="45" cy="38" r="3" fill="var(--ink)"/>
+        <path d="M28 48 Q36 54 44 48" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="36" y1="16" x2="36" y2="9" stroke="var(--sage)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M36 9 C34 4 41 2 43 6 C45 10 38 12 36 9 Z" fill="var(--sage)"/>
+      </svg>
     </div>
+    <span class="eyebrow num">親身測試．真實回饋</span>
+    <h1>大家的 <span class="accent">AI 足跡</span> 🌿</h1>
+    <p class="sub">六個小問題，看見自己的 AI 使用階段與下一步</p>
+  </header>
 
-    <div id="form-area">
-      <!-- Q1 -->
-      <div class="card">
-        <div class="question-num">問題 1 / 5</div>
-        <div class="question-label">你的年齡範圍是？</div>
-        <div class="options-grid cols-2">
-          <label class="option-label"><input type="radio" name="q1" value="18歲以下"> 18 歲以下</label>
-          <label class="option-label"><input type="radio" name="q1" value="18–24"> 18 – 24 歲</label>
-          <label class="option-label"><input type="radio" name="q1" value="25–34"> 25 – 34 歲</label>
-          <label class="option-label"><input type="radio" name="q1" value="35–44"> 35 – 44 歲</label>
-          <label class="option-label"><input type="radio" name="q1" value="45–54"> 45 – 54 歲</label>
-          <label class="option-label"><input type="radio" name="q1" value="55歲以上"> 55 歲以上</label>
-        </div>
-      </div>
+  <div id="questionnaireSection">
+    <p class="progress-note num" id="progressNote">已完成 0 / 6</p>
 
-      <!-- Q2 -->
-      <div class="card">
-        <div class="question-num">問題 2 / 5</div>
-        <div class="question-label">你對 AI 工具的熟悉程度？</div>
-        <div class="options-grid">
-          <label class="option-label"><input type="radio" name="q2" value="完全新手"> 🌱 完全新手 — 還沒用過或剛開始接觸</label>
-          <label class="option-label"><input type="radio" name="q2" value="偶爾使用"> 🙂 偶爾使用 — 有興趣但不固定</label>
-          <label class="option-label"><input type="radio" name="q2" value="定期使用"> ⚡ 定期使用 — 每週都會用</label>
-          <label class="option-label"><input type="radio" name="q2" value="進階用戶"> 🔥 進階用戶 — 深度整合進工作流程</label>
-          <label class="option-label"><input type="radio" name="q2" value="專業開發者"> 🛠 專業開發者 — 開發或部署 AI 應用</label>
-        </div>
-      </div>
+    <form id="surveyForm" class="trail"></form>
 
-      <!-- Q3 -->
-      <div class="card">
-        <div class="question-num">問題 3 / 5（可複選）</div>
-        <div class="question-label">你主要用 AI 來做什麼？</div>
-        <div class="options-grid cols-2">
-          <label class="option-label"><input type="checkbox" name="q3" value="寫作與文案"> ✍️ 寫作與文案</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="圖像生成"> 🎨 圖像生成</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="程式開發"> 💻 程式開發</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="資料分析"> 📊 資料分析</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="學習與研究"> 📚 學習與研究</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="翻譯"> 🌐 翻譯</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="客服與對話"> 💬 客服與對話</label>
-          <label class="option-label"><input type="checkbox" name="q3" value="影片與音樂創作"> 🎬 影片與音樂創作</label>
-        </div>
-      </div>
-
-      <!-- Q4 -->
-      <div class="card">
-        <div class="question-num">問題 4 / 5（可複選）</div>
-        <div class="question-label">你最想再精進哪些 AI 技術？</div>
-        <div class="options-grid cols-2">
-          <label class="option-label"><input type="checkbox" name="q4" value="Prompt 撰寫技巧"> 🗣 Prompt 撰寫</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="圖像生成工具"> 🖼 圖像生成工具</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="程式與API整合"> 🔌 程式與 API 整合</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="工作流程自動化"> ⚙️ 工作流程自動化</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="影片生成"> 🎞 影片生成</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="本地端部署模型"> 🖥 本地端部署模型</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="資料分析與視覺化"> 📈 資料分析與視覺化</label>
-          <label class="option-label"><input type="checkbox" name="q4" value="AI倫理與應用策略"> 🧭 AI 倫理與策略</label>
-        </div>
-      </div>
-
-      <!-- Q5 -->
-      <div class="card">
-        <div class="question-num">問題 5 / 5（可複選）</div>
-        <div class="question-label">你對「未來 AI」的想像是？</div>
-        <div class="options-grid cols-2">
-          <label class="option-label"><input type="checkbox" name="q5" value="人機共生"> 🤝 人機共生，AI成為長期夥伴</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="自主意識或情感"> 🧠 AI發展出自主意識或情感</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="人機融合技術"> 🦾 腦機介面／義肢等人機融合普及</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="全自動生活管家"> 🏠 全自動生活管家</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="客製化AI教師"> 🎓 客製化AI教師，因材施教</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="加速科學醫療突破"> 🔬 加速科學研究與醫療突破</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="解決氣候能源問題"> 🌍 協助解決氣候與能源問題</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="取代人類工作"> 💼 大量取代人類工作</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="失控風險"> ⚠️ 失控風險，難以掌控</label>
-          <label class="option-label"><input type="checkbox" name="q5" value="真假難辨"> 🎭 真假難辨，AI生成內容充斥</label>
-        </div>
-      </div>
-
-      <div id="error-area"></div>
-      <button class="submit-btn" onclick="submitSurvey()">送出回答</button>
-    </div>
-
-    <!-- Thank you -->
-    <div id="thank-you-area" style="display:none">
-      <div class="card thank-you">
-        <div class="check-circle">✅</div>
-        <h2>謝謝你的填寫！</h2>
-        <p>你的回答已記錄，快去看看大家的結果吧。</p>
-        <button class="see-results-btn" onclick="showTab('results')">查看結果統計 →</button>
-      </div>
+    <div class="submit-row">
+      <button type="submit" form="surveyForm" class="btn" id="submitBtn" disabled>送出回覆</button>
+      <p class="form-note" id="formNote">
+        <svg class="loader-mascot" id="loaderMascot" aria-hidden="true" viewBox="0 0 72 72">
+          <ellipse cx="36" cy="40" rx="26" ry="24" fill="var(--apricot-soft)" stroke="var(--apricot)" stroke-width="3"/>
+          <circle cx="27" cy="38" r="3.5" fill="var(--ink)"/>
+          <circle cx="45" cy="38" r="3.5" fill="var(--ink)"/>
+          <path d="M28 48 Q36 54 44 48" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span id="formNoteText">請完成所有題目後即可送出</span>
+      </p>
+      <p class="hint-note">送出後等待片刻，就可以看到目前的統計結果哦 ⏳</p>
     </div>
   </div>
 
-  <!-- ===== RESULTS ===== -->
-  <div id="view-results" style="display:none">
-    <div class="results-header">
-      <h2>結果統計</h2>
-      <p>即時更新・所有人的填寫匯總</p>
+  <section id="statsSection">
+    <div class="stats-head">
+      <div class="mascot" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <ellipse cx="36" cy="42" rx="24" ry="22" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="2"/>
+          <circle cx="28" cy="40" r="3" fill="var(--ink)"/>
+          <circle cx="44" cy="40" r="3" fill="var(--ink)"/>
+          <path d="M28 48 Q36 56 44 48" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M14 30 L6 18" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M58 30 L66 18" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M9 9 l3 3 M63 9 l-3 3 M36 3 l0 5" stroke="var(--apricot)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="thanks-note">謝謝你的填寫，你的回饋很珍貴 💛</p>
+      <span class="eyebrow num">統計結果</span>
+      <h2>目前為止大家怎麼說</h2>
+      <p>已收集 <span class="total num" id="totalCount">0</span> 份回覆</p>
     </div>
-    <div id="results-content">
-      <div class="loading">讀取中…</div>
-    </div>
-  </div>
 
+    <div class="stats-controls">
+      <span class="updated-note num" id="updatedNote"></span>
+      <button type="button" class="refresh-btn" id="refreshStatsBtn">↻ 重新整理</button>
+    </div>
+
+    <div class="diagnosis-card" id="diagnosisCard" aria-live="polite"></div>
+
+    <div class="filter-row" id="filterRow" style="display:none;">
+      <label for="ageFilter">依年齡層篩選：</label>
+      <select id="ageFilter">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <div id="statsBody"></div>
+
+    <div class="share-row">
+      <button type="button" class="btn-secondary" id="makeCardBtn">產生我的 AI 使用小卡</button>
+      <button type="button" class="btn-secondary" id="copyLinkBtn">複製連結分享給朋友</button>
+    </div>
+    <div class="card-result" id="cardResult"></div>
+  </section>
 </div>
 
+<div class="modal-overlay" id="nicknameModal" role="dialog" aria-modal="true" aria-labelledby="nicknameModalTitle">
+  <div class="modal-box">
+    <div class="mascot" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 72 72">
+        <ellipse cx="36" cy="40" rx="26" ry="24" fill="var(--apricot-soft)" stroke="var(--apricot)" stroke-width="2"/>
+        <circle cx="27" cy="38" r="3" fill="var(--ink)"/>
+        <circle cx="45" cy="38" r="3" fill="var(--ink)"/>
+        <path d="M28 48 Q36 54 44 48" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h3 id="nicknameModalTitle">怎麼稱呼你呢？</h3>
+    <p>這會出現在你的 AI 使用小卡上</p>
+    <label for="nicknameInput" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">你的暱稱</label>
+    <input type="text" id="nicknameInput" placeholder="例如：小美" maxlength="12">
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="cancelNicknameBtn">取消</button>
+      <button type="button" class="btn" id="confirmNicknameBtn" style="padding:10px 24px; font-size:14px;">產生小卡 ✨</button>
+    </div>
+  </div>
+</div>
+
+<div class="share-card-template" id="shareCardTemplate" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-// ╔══════════════════════════════════════════════╗
-// ║  請將下方網址換成你的 Apps Script 部署網址   ║
-// ╚══════════════════════════════════════════════╝
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFLiaQ0p6bxhm9HrNRNIxrJXnD-NSOhs4_SV87dZoBBBNVcPUicE_RuPMyv1gqM57O/exec';
+/* ------------------------------------------------------------------
+   設定：換成你部署好的 Google Apps Script 網頁應用程式網址
+------------------------------------------------------------------- */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvAwsKD16RcqMON8BfYr2leNOyYZI4VvGNbwUqmbhWdAq_QsVT4srOutLBplMKEVPt/exec"; // ← 貼上你的 Apps Script Web App 網址（結尾 /exec）
+const QUESTIONS_FILE = "./questions.json";
 
-const isConfigured = SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+let SURVEY = [];
+const answers = {};
+const otherText = {};
+let lastStatsFetch = null;
 
-if (isConfigured) {
-  document.getElementById('setup-notice').style.display = 'none';
-}
+const PIE_COLORS = ['#F3A263', '#8FA998', '#D97F45', '#C9DAC2', '#E8C168', '#B98B73'];
 
-function showTab(tab) {
-  document.getElementById('view-survey').style.display  = tab === 'survey'  ? '' : 'none';
-  document.getElementById('view-results').style.display = tab === 'results' ? '' : 'none';
-  document.getElementById('tab-survey').classList.toggle('active',  tab === 'survey');
-  document.getElementById('tab-results').classList.toggle('active', tab === 'results');
-  if (tab === 'results') loadResults();
-}
-
-function getChecked(name) {
-  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
-}
-
-function submitSurvey() {
-  const q1 = getChecked('q1')[0];
-  const q2 = getChecked('q2')[0];
-  const q3 = getChecked('q3');
-  const q4 = getChecked('q4');
-  const q5 = getChecked('q5');
-
-  const errors = [];
-  if (!q1) errors.push('請選擇年齡範圍');
-  if (!q2) errors.push('請選擇熟悉程度');
-  if (!q3.length) errors.push('請至少選擇一項 AI 用途');
-  if (!q4.length) errors.push('請至少選擇一項想精進的技術');
-  if (!q5.length) errors.push('請至少選擇一項對未來 AI 的想像');
-
-  const errArea = document.getElementById('error-area');
-  if (errors.length) {
-    errArea.innerHTML = `<div class="error-msg">⚠️ ${errors.join('、')}</div>`;
-    return;
+function hashColor(label){
+  let hash = 0;
+  for(let i = 0; i < label.length; i++){
+    hash = (hash * 31 + label.charCodeAt(i)) % PIE_COLORS.length;
   }
-  errArea.innerHTML = '';
-
-  const btn = document.querySelector('.submit-btn');
-  btn.textContent = '送出中…';
-  btn.disabled = true;
-
-  if (!isConfigured) {
-    // Demo mode：直接跳成功畫面
-    setTimeout(() => {
-      document.getElementById('form-area').style.display = 'none';
-      document.getElementById('thank-you-area').style.display = '';
-    }, 600);
-    return;
-  }
-
-  const payload = new URLSearchParams({ q1, q2, q3: q3.join('|'), q4: q4.join('|'), q5: q5.join('|') });
-
-  fetch(SCRIPT_URL, { method: 'POST', body: payload })
-    .then(r => r.json())
-    .then(data => {
-      if (data.result === 'success') {
-        document.getElementById('form-area').style.display = 'none';
-        document.getElementById('thank-you-area').style.display = '';
-      } else {
-        throw new Error(data.error || '未知錯誤');
-      }
-    })
-    .catch(err => {
-      errArea.innerHTML = `<div class="error-msg">送出失敗：${err.message}。請稍後再試。</div>`;
-      btn.textContent = '送出回答';
-      btn.disabled = false;
-    });
+  return PIE_COLORS[Math.abs(hash) % PIE_COLORS.length];
 }
 
-// ── Pie chart helpers ────────────────────────────
-const PIE_COLORS = ['#6c63ff', '#a89bff', '#22c55e', '#fbbf24', '#f87171', '#38bdf8'];
+function formatOtherText(raw){
+  const cleaned = raw.replace(/^其他[:：]\s*/, '').trim();
+  return cleaned || raw;
+}
 
-function renderPieCard(title, counts, opts) {
-  const total = opts.reduce((sum, o) => sum + (counts[o] || 0), 0);
-  const size = 140, r = 60, cx = 70, cy = 70;
-  let angle = -90; // 從正上方開始畫
-  let paths = '';
-  let legend = '';
-
-  opts.forEach((opt, i) => {
-    const n = counts[opt] || 0;
-    const pct = total ? n / total : 0;
-    const sweep = pct * 360;
-    const color = PIE_COLORS[i % PIE_COLORS.length];
-
-    if (total === 0) {
-      // 無資料時畫一個灰色空圈
-      if (i === 0) {
-        paths = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${'#e2dfff'}" stroke-width="${r}"/>`;
-      }
-    } else if (pct > 0) {
-      const startRad = (Math.PI / 180) * angle;
-      const endRad = (Math.PI / 180) * (angle + sweep);
-      const x1 = cx + r * Math.cos(startRad);
-      const y1 = cy + r * Math.sin(startRad);
-      const x2 = cx + r * Math.cos(endRad);
-      const y2 = cy + r * Math.sin(endRad);
-      const largeArc = sweep > 180 ? 1 : 0;
-      if (sweep >= 359.9) {
-        paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`;
-      } else {
-        paths += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${largeArc} 1 ${x2},${y2} Z" fill="${color}"/>`;
-      }
-      angle += sweep;
-    }
-
-    const pctLabel = total ? Math.round(pct * 100) : 0;
-    legend += `<div class="pie-legend-row">
-      <span class="pie-dot" style="background:${total ? color : '#e2dfff'}"></span>
-      <span class="pie-legend-label">${opt}</span>
-      <span class="pie-legend-count">${n}（${pctLabel}%）</span>
+function buildOtherListHtml(otherTexts){
+  if(!otherTexts || !otherTexts.length) return '';
+  const items = otherTexts.map(t => `<li>${formatOtherText(t)}</li>`).join('');
+  return `
+    <div class="other-list">
+      <p class="other-list-title">大家填的「其他」：</p>
+      <ul>${items}</ul>
     </div>`;
+}
+
+function buildPieCard(q, counts, total, otherTexts){
+  let acc = 0;
+  const stops = q.options.map(opt => {
+    const c = counts[opt] || 0;
+    const pct = total ? (c / total * 100) : 0;
+    const start = acc;
+    acc += pct;
+    return `${hashColor(opt)} ${start}% ${acc}%`;
+  }).join(', ');
+  const gradient = total ? `conic-gradient(${stops})` : null;
+
+  const legend = q.options.map(opt => {
+    const c = counts[opt] || 0;
+    const pct = total ? Math.round((c / total) * 100) : 0;
+    return `
+      <div class="legend-row">
+        <span class="legend-dot" style="background:${hashColor(opt)}"></span>
+        <span>${opt}</span>
+        <span class="pct">${c} 人・${pct}%</span>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="stat-card">
+      <h3>${q.text}</h3>
+      <div class="pie-wrap">
+        <div class="pie" style="${gradient ? `background:${gradient}` : ''}"></div>
+        <div class="pie-legend">${legend}</div>
+      </div>
+      ${buildOtherListHtml(otherTexts)}
+    </div>`;
+}
+
+function buildBarCard(q, counts, total, otherTexts){
+  const rows = q.options.map(opt => {
+    const c = counts[opt] || 0;
+    const pct = total ? Math.round((c / total) * 100) : 0;
+    return `
+      <div class="bar-row">
+        <div class="bar-label"><span>${opt}</span><span class="pct">${c} 人・${pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+  return `<div class="stat-card"><h3>${q.text}</h3>${rows}${buildOtherListHtml(otherTexts)}</div>`;
+}
+
+const form = document.getElementById('surveyForm');
+const submitBtn = document.getElementById('submitBtn');
+const formNote = document.getElementById('formNote');
+const formNoteText = document.getElementById('formNoteText');
+const loaderMascot = document.getElementById('loaderMascot');
+const progressNote = document.getElementById('progressNote');
+
+async function loadQuestions(){
+  try{
+    const res = await fetch(QUESTIONS_FILE);
+    SURVEY = await res.json();
+    renderForm();
+    setupAgeFilter();
+  }catch(err){
+    form.innerHTML = `<p style="color:#C0674A; text-align:center;">
+      題目讀取失敗，請確認 questions.json 與此頁面放在同一個資料夾，並透過網站（http/https）而非直接開啟本機檔案瀏覽。
+    </p>`;
+  }
+}
+
+function setupAgeFilter(){
+  const ageQ = SURVEY.find(q => q.id === 'age');
+  if(!ageQ) return;
+  const select = document.getElementById('ageFilter');
+  ageQ.options.forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    select.appendChild(o);
+  });
+  document.getElementById('filterRow').style.display = 'flex';
+  select.addEventListener('change', () => fetchAndRenderStats());
+}
+
+function renderForm(){
+  form.innerHTML = SURVEY.map((q, qi) => {
+    const optionsHtml = q.options.map((opt, oi) => `
+      <button type="button" class="opt ${q.type === 'single' ? 'single' : ''}"
+        data-qid="${q.id}" data-opt="${oi}">${opt}</button>
+    `).join('');
+    const hasOther = q.options.includes('其他');
+    return `
+      <div class="qcard">
+        <svg class="doodle-leaf" aria-hidden="true" width="26" height="26" viewBox="0 0 28 28">
+          <path d="M6 22 C6 10 18 4 24 4 C24 14 16 22 6 22 Z" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.4"/>
+          <path d="M8 20 C12 14 16 10 22 6" stroke="var(--sage)" stroke-width="1.1" fill="none"/>
+        </svg>
+        <div class="badge num">${qi + 1}</div>
+        <p class="kicker">${q.kicker}</p>
+        <p class="qtext">${q.text}</p>
+        <p class="qhint">${q.hint}</p>
+        <div class="options">${optionsHtml}</div>
+        ${hasOther ? `
+          <div class="otherbox" id="other-${q.id}">
+            <input type="text" placeholder="請簡短說明「其他」..." data-qid-other="${q.id}">
+          </div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  form.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.qid;
+      const q = SURVEY.find(item => item.id === qid);
+      const oi = Number(btn.dataset.opt);
+      const val = q.options[oi];
+      if(!answers[qid]) answers[qid] = [];
+
+      if(q.type === 'single'){
+        answers[qid] = [val];
+        form.querySelectorAll(`.opt[data-qid="${qid}"]`).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      } else {
+        const idx = answers[qid].indexOf(val);
+        if(idx > -1){
+          answers[qid].splice(idx, 1);
+          btn.classList.remove('selected');
+        } else {
+          answers[qid].push(val);
+          btn.classList.add('selected');
+        }
+      }
+
+      const otherBox = document.getElementById(`other-${qid}`);
+      if(otherBox){
+        otherBox.classList.toggle('show', answers[qid].includes('其他'));
+      }
+
+      checkComplete();
+    });
   });
 
-  return `<div class="stat-card">
-    <div class="stat-title">${title}</div>
-    <div class="pie-wrap">
-      <svg class="pie-svg" width="${size}" height="${size}" viewBox="0 0 140 140">${paths}</svg>
-      <div class="pie-legend">${legend}</div>
-    </div>
-  </div>`;
+  form.querySelectorAll('[data-qid-other]').forEach(input => {
+    input.addEventListener('input', () => {
+      otherText[input.dataset.qidOther] = input.value.trim();
+    });
+  });
+
+  checkComplete();
 }
 
-// ── Results ──────────────────────────────────────
-const LABELS = {
-  q1: { title: 'Q1 年齡分佈', opts: ['18歲以下','18–24','25–34','35–44','45–54','55歲以上'] },
-  q2: { title: 'Q2 AI 熟悉程度', opts: ['完全新手','偶爾使用','定期使用','進階用戶','專業開發者'] },
-  q3: { title: 'Q3 主要用途（複選）', opts: ['寫作與文案','圖像生成','程式開發','資料分析','學習與研究','翻譯','客服與對話','影片與音樂創作'] },
-  q4: { title: 'Q4 想精進技術（複選）', opts: ['Prompt 撰寫技巧','圖像生成工具','程式與API整合','工作流程自動化','影片生成','本地端部署模型','資料分析與視覺化','AI倫理與應用策略'] },
-  q5: { title: 'Q5 對未來 AI 的想像（複選）', opts: ['人機共生','自主意識或情感','人機融合技術','全自動生活管家','客製化AI教師','加速科學醫療突破','解決氣候能源問題','取代人類工作','失控風險','真假難辨'] },
+function checkComplete(){
+  const answeredCount = SURVEY.filter(q => answers[q.id] && answers[q.id].length > 0).length;
+  progressNote.innerHTML = `已完成 <span class="num">${answeredCount} / ${SURVEY.length}</span>`;
+  const allAnswered = answeredCount === SURVEY.length;
+  submitBtn.disabled = !allAnswered;
+  formNoteText.textContent = allAnswered ? '準備好了，送出吧！' : '請完成所有題目後即可送出';
+}
+
+const STAGE_GUIDANCE = {
+  '完全沒用過': { name: '起步探索期', intro: '你現在最需要的不是下載更多工具，而是先完成一次小而具體的 AI 協作。' },
+  '聽過、偶爾點開看看': { name: '起步探索期', intro: '你已經跨出第一步。下一步是把偶爾試用，變成一個能重複使用的小習慣。' },
+  '會用基本功能（聊天、問問題）': { name: '任務協作期', intro: '你已經會問問題；下一步是練習把一件完整任務交代給 AI。' },
+  '常用，會調整 prompt 得到更好結果': { name: '流程整合期', intro: '你不只會使用，已開始知道怎麼調整。下一步是讓 AI 參與一段可重複的流程。' },
+  '深度使用者／會串接工具或寫程式操作 AI': { name: '系統設計期', intro: '你已具備實作能力。下一步的重點不是多做功能，而是把成功標準與人工介入點設計清楚。' }
 };
 
-function loadResults() {
-  const el = document.getElementById('results-content');
+const BLOCKER_ACTIONS = {
+  '不知道從哪開始': '選一件今天原本就要做的小事，例如整理一段會議筆記或改寫一封信；這週用同一個 AI 工具完成 3 次。',
+  '不知道怎麼問才有效': '拿一個真實任務，補齊「背景、目的、輸出格式、檢查標準」四件事，再請 AI 產出第一版。',
+  '答案不夠準確／不知道怎麼判斷': '找一個 AI 回答，用「來源、數字、假設、例外」四項逐一核對；先練習驗收，不急著追求更複雜的工具。',
+  '不知道如何放進工作或生活流程': '挑一件每週重複發生的工作，寫下「資料整理 → 初稿 → 人工確認」三步，先只把其中一步交給 AI。',
+  '工具太多，不知道怎麼選': '本週只選一個你已經能登入的工具，圍繞同一個小任務連續使用 3 次；先累積使用經驗，再比較工具。',
+  '沒有時間練習': '先不要排完整課程。每天保留 15 分鐘，直接拿當天正在做的一件事和 AI 一起完成。'
+};
 
-  if (!isConfigured) {
-    el.innerHTML = renderDemoResults();
+const DEFAULT_ACTIONS = {
+  '起步探索期': '選一件日常小事，連續 3 次請 AI 協助完成，記下哪一次最有幫助。',
+  '任務協作期': '把一封信、一次整理或一份筆記，改用「背景、目的、格式、標準」交代給 AI。',
+  '流程整合期': '拆解一項每週重複工作，標出可以交給 AI 的一步，以及你必須親自驗收的一步。',
+  '系統設計期': '挑一個自動化構想，先寫下成功標準、例外情境與人工確認點，再決定要不要開發。'
+};
+
+function getDiagnosis(){
+  const familiarity = (answers.familiarity || [])[0] || '聽過、偶爾點開看看';
+  const stage = STAGE_GUIDANCE[familiarity] || STAGE_GUIDANCE['聽過、偶爾點開看看'];
+  const blocker = (answers.blocker || []).find(item => BLOCKER_ACTIONS[item]);
+  return { stage: stage.name, intro: stage.intro, action: blocker ? BLOCKER_ACTIONS[blocker] : DEFAULT_ACTIONS[stage.name] };
+}
+
+function renderDiagnosis(){
+  const diagnosis = getDiagnosis();
+  document.getElementById('diagnosisCard').innerHTML = `
+    <span class="eyebrow num">你的 AI 使用診斷</span>
+    <h3>你目前在「${diagnosis.stage}」</h3>
+    <p class="diagnosis-intro">${diagnosis.intro}</p>
+    <div class="next-step"><strong>🌱 這週只做這一件事</strong><p>${diagnosis.action}</p></div>`;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  loaderMascot.classList.add('show');
+  formNoteText.textContent = '送出中...';
+
+  const payload = {};
+  SURVEY.forEach(q => {
+    let vals = answers[q.id] || [];
+    if(vals.includes('其他') && otherText[q.id]){
+      vals = vals.map(v => v === '其他' ? `其他：${otherText[q.id]}` : v);
+    }
+    payload[q.id] = vals;
+  });
+
+  try{
+    if(SCRIPT_URL){
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+    formNoteText.textContent = '統計結果整理中...';
+    await fetchAndRenderStats();
+    renderDiagnosis();
+    loaderMascot.classList.remove('show');
+    document.getElementById('questionnaireSection').style.display = 'none';
+    document.getElementById('statsSection').classList.add('show');
+    document.getElementById('statsSection').scrollIntoView({ behavior: 'smooth' });
+  }catch(err){
+    loaderMascot.classList.remove('show');
+    formNoteText.textContent = '送出時發生問題，請稍後再試一次。';
+    submitBtn.disabled = false;
+  }
+});
+
+document.getElementById('refreshStatsBtn').addEventListener('click', () => fetchAndRenderStats());
+
+function formatRelativeTime(ts){
+  if(!ts) return '';
+  const diff = Math.floor((Date.now() - ts) / 1000);
+  if(diff < 60) return '剛剛更新';
+  if(diff < 3600) return `${Math.floor(diff / 60)} 分鐘前更新`;
+  if(diff < 86400) return `${Math.floor(diff / 3600)} 小時前更新`;
+  return `${Math.floor(diff / 86400)} 天前更新`;
+}
+
+setInterval(() => {
+  const note = document.getElementById('updatedNote');
+  if(lastStatsFetch) note.textContent = formatRelativeTime(lastStatsFetch);
+}, 30000);
+
+async function fetchAndRenderStats(){
+  const statsBody = document.getElementById('statsBody');
+  const totalCount = document.getElementById('totalCount');
+  const updatedNote = document.getElementById('updatedNote');
+  const ageFilter = document.getElementById('ageFilter') ? document.getElementById('ageFilter').value : '';
+
+  if(!SCRIPT_URL){
+    statsBody.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13px;">
+      尚未設定後端網址，先顯示這次你自己的填答結果：
+    </p>` + renderLocalOnly();
+    updatedNote.textContent = '';
     return;
   }
 
-  el.innerHTML = '<div class="loading">讀取中…</div>';
-  fetch(SCRIPT_URL + '?action=results')
-    .then(r => r.json())
-    .then(data => { el.innerHTML = renderResults(data); })
-    .catch(() => { el.innerHTML = '<div class="error-msg">無法讀取資料，請確認 Script 網址設定正確。</div>'; });
-}
-
-function renderResults(data) {
-  const total = data.total || 0;
-  let html = `<div class="total-badge">📋 共 ${total} 份回答</div>`;
-
-  for (const [key, cfg] of Object.entries(LABELS)) {
-    const counts = data[key] || {};
-
-    // Q1、Q2 為單選題，用圓餅圖呈現比較直觀
-    if (key === 'q1' || key === 'q2') {
-      html += renderPieCard(cfg.title, counts, cfg.opts);
-      continue;
-    }
-
-    // Q3、Q4 為複選題，維持長條圖（圓餅圖會因加總超過100%而失真）
-    const max = Math.max(...cfg.opts.map(o => counts[o] || 0), 1);
-    html += `<div class="stat-card"><div class="stat-title">${cfg.title}</div>`;
-    for (const opt of cfg.opts) {
-      const n = counts[opt] || 0;
-      const pct = Math.round(n / max * 100);
-      html += `<div class="bar-row">
-        <span class="bar-label">${opt}</span>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <span class="bar-count">${n}</span>
-      </div>`;
-    }
-    html += '</div>';
+  updatedNote.textContent = '讀取中...';
+  try{
+    const cacheBuster = `_=${Date.now()}`;
+    const url = ageFilter
+      ? `${SCRIPT_URL}?action=stats&age=${encodeURIComponent(ageFilter)}&${cacheBuster}`
+      : `${SCRIPT_URL}?action=stats&${cacheBuster}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    const data = await res.json();
+    totalCount.textContent = data.totalResponses || 0;
+    statsBody.innerHTML = SURVEY.map(q => {
+      const counts = (data.questions && data.questions[q.id]) || {};
+      const others = (data.otherTexts && data.otherTexts[q.id]) || [];
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      return q.type === 'single'
+        ? buildPieCard(q, counts, total, others)
+        : buildBarCard(q, counts, total || 1, others);
+    }).join('');
+    lastStatsFetch = Date.now();
+    updatedNote.textContent = formatRelativeTime(lastStatsFetch);
+  }catch(err){
+    statsBody.innerHTML = `<p style="text-align:center; color:#C0674A; font-size:13px;">
+      統計資料讀取失敗，請確認 Apps Script 已部署且允許外部存取。
+    </p>`;
+    updatedNote.textContent = '';
   }
-  return html;
 }
 
-function renderDemoResults() {
-  const demo = {
-    total: 42,
-    q1: {'18歲以下':3,'18–24':12,'25–34':18,'35–44':7,'45–54':2,'55歲以上':0},
-    q2: {'完全新手':5,'偶爾使用':11,'定期使用':16,'進階用戶':8,'專業開發者':2},
-    q3: {'寫作與文案':28,'圖像生成':20,'程式開發':15,'資料分析':12,'學習與研究':25,'翻譯':18,'客服與對話':9,'影片與音樂創作':7},
-    q4: {'Prompt 撰寫技巧':30,'圖像生成工具':22,'程式與API整合':14,'工作流程自動化':26,'影片生成':19,'本地端部署模型':8,'資料分析與視覺化':11,'AI倫理與應用策略':10},
-    q5: {'人機共生':24,'自主意識或情感':15,'人機融合技術':9,'全自動生活管家':20,'客製化AI教師':17,'加速科學醫療突破':22,'解決氣候能源問題':13,'取代人類工作':19,'失控風險':16,'真假難辨':11},
-  };
-  return '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e;margin-bottom:1rem;">以下為示範資料，設定 Script 網址後會顯示真實回答。</div>' + renderResults(demo);
+function renderLocalOnly(){
+  return SURVEY.map(q => {
+    const vals = answers[q.id] || [];
+    const counts = {};
+    q.options.forEach(opt => {
+      const hit = vals.includes(opt) || vals.some(v => v.startsWith('其他：') && opt === '其他');
+      counts[opt] = hit ? 1 : 0;
+    });
+    const myOther = (vals.find(v => v.startsWith('其他：')) || '').length ? [vals.find(v => v.startsWith('其他：'))] : [];
+    return q.type === 'single'
+      ? buildPieCard(q, counts, 1, myOther)
+      : buildBarCard(q, counts, 1, myOther);
+  }).join('');
 }
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function populateShareCard(nickname){
+  const rowColors = ['#FBE3C8', '#E4ECE3'];
+  const rowLabelColors = ['#D97F45', '#5C7566'];
+  const rows = SURVEY.map((q, i) => {
+    let vals = answers[q.id] || [];
+    vals = vals.map(v => v === '其他' && otherText[q.id] ? `其他：${otherText[q.id]}` : v);
+    const bg = rowColors[i % rowColors.length];
+    const labelColor = rowLabelColors[i % rowLabelColors.length];
+    return `
+      <div style="background:${bg}; border-radius:12px; padding:9px 11px; margin-bottom:8px;">
+        <div style="font-size:10px; font-weight:700; color:${labelColor}; margin-bottom:3px; font-family:'Noto Sans TC',sans-serif;">${q.kicker}</div>
+        <div style="font-size:11.5px; color:#4A4036; line-height:1.45; font-family:'Noto Sans TC',sans-serif;">${vals.join('、') || '—'}</div>
+      </div>`;
+  }).join('');
+
+  const displayName = (nickname || '').trim();
+  const heading = displayName ? `嗨，${escapeHtml(displayName)} 的 AI 使用剖繪` : '我的 AI 使用剖繪';
+
+  const diagnosis = getDiagnosis();
+  const takeaway = `🌱 ${diagnosis.stage}：${diagnosis.action}`;
+
+  document.getElementById('shareCardTemplate').innerHTML = `
+    <div style="display:flex; justify-content:center; margin-bottom:8px;">
+      <svg width="46" height="46" viewBox="0 0 72 72">
+        <ellipse cx="36" cy="40" rx="26" ry="24" fill="#FBE3C8" stroke="#F3A263" stroke-width="2"/>
+        <circle cx="27" cy="38" r="3" fill="#4A4036"/>
+        <circle cx="45" cy="38" r="3" fill="#4A4036"/>
+        <path d="M28 48 Q36 54 44 48" stroke="#4A4036" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="36" y1="16" x2="36" y2="9" stroke="#8FA998" stroke-width="2" stroke-linecap="round"/>
+        <path d="M36 9 C34 4 41 2 43 6 C45 10 38 12 36 9 Z" fill="#8FA998"/>
+      </svg>
+    </div>
+    <h3 style="font-size:14px; font-weight:900; margin:2px 0; text-align:center; color:#4A4036; font-family:'Noto Sans TC',sans-serif;">${heading}</h3>
+    <p style="font-size:10.5px; color:#A69A87; text-align:center; margin:0 0 14px; font-family:'Noto Sans TC',sans-serif;">大家的 AI 足跡・親身測試</p>
+    ${rows}
+    <div style="background:#E4ECE3; border-radius:12px; padding:10px 12px; margin-top:10px; font-size:11px; color:#4A4036; line-height:1.5; font-family:'Noto Sans TC',sans-serif;">
+      ${takeaway}
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:9.5px; color:#A69A87; font-family:'Noto Sans TC',sans-serif;">
+      你也來測看看：${window.location.hostname}${window.location.pathname}
+    </div>
+  `;
+}
+
+const nicknameModal = document.getElementById('nicknameModal');
+const nicknameInput = document.getElementById('nicknameInput');
+
+document.getElementById('makeCardBtn').addEventListener('click', () => {
+  nicknameInput.value = '';
+  nicknameModal.classList.add('show');
+  nicknameInput.focus();
+});
+
+document.getElementById('cancelNicknameBtn').addEventListener('click', () => {
+  nicknameModal.classList.remove('show');
+});
+
+nicknameModal.addEventListener('click', (e) => {
+  if(e.target === nicknameModal) nicknameModal.classList.remove('show');
+});
+
+nicknameInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') document.getElementById('confirmNicknameBtn').click();
+});
+
+document.getElementById('confirmNicknameBtn').addEventListener('click', async () => {
+  const nickname = nicknameInput.value.trim();
+  nicknameModal.classList.remove('show');
+  await generateShareCard(nickname);
+});
+
+async function generateShareCard(nickname){
+  const btn = document.getElementById('makeCardBtn');
+  const resultBox = document.getElementById('cardResult');
+  btn.disabled = true;
+  btn.textContent = '製作中...';
+  populateShareCard(nickname);
+  try{
+    const canvas = await html2canvas(document.getElementById('shareCardTemplate'), {
+      backgroundColor: '#FFFDF8',
+      scale: 2
+    });
+    const dataUrl = canvas.toDataURL('image/png');
+    resultBox.innerHTML = `
+      <img src="${dataUrl}" alt="我的 AI 使用小卡">
+      <br>
+      <a class="btn-secondary" href="${dataUrl}" download="我的AI使用小卡.png">下載圖片</a>
+    `;
+  }catch(err){
+    resultBox.innerHTML = `<p style="color:#C0674A; font-size:13px;">小卡製作失敗，請稍後再試一次。</p>`;
+  }
+  btn.disabled = false;
+  btn.textContent = '產生我的 AI 使用小卡';
+}
+
+document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('copyLinkBtn');
+  try{
+    await navigator.clipboard.writeText(window.location.href);
+    const original = btn.textContent;
+    btn.textContent = '已複製連結 ✓';
+    setTimeout(() => btn.textContent = original, 2000);
+  }catch(err){
+    alert('複製失敗，請手動複製網址列的網址');
+  }
+});
+
+loadQuestions();
 </script>
+
 </body>
 </html>
