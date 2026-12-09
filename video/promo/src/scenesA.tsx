@@ -13,8 +13,8 @@ export const Scene1: React.FC = () => {
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
       <Sfx src="impact-cine-big.mp3" at={l2 + 30} vol={0.2} />
-      <Persona src="think" from={10} to={l2 - 6} right={150} top={180} h={780} />
-      <Persona src="cheer" from={l2 - 6} right={190} top={170} h={800} />
+      <Persona src="think" from={10} to={l2 - 6} />
+      <Persona src="cheer" from={l2 - 6} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 800 }}>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>如何有系統地<br />準備一張證照？</div>
         <div style={{ marginTop: 26, ...rise(f, l1, 26) }}>
@@ -89,7 +89,7 @@ export const Scene3: React.FC = () => {
   return (
     <Shell k={3} no="03" title="善用資源與共學精神">
       <SceneAudio k={3} />
-      <Persona src="read" from={10} right={90} top={200} h={640} />
+      <Persona src="read" from={10} />
       <div style={{ position: 'absolute', left: 96, right: 620, top: 200, display: 'flex', gap: 28 }}>
         {cards.map((c) => {
           const k = seg(f, c.at, c.at + 30, E.back);
@@ -188,7 +188,7 @@ export const Scene5: React.FC = () => {
     <Shell k={5} no="05" title="答對，不代表真正理解" sub="錯題分析與變形盲測">
       <SceneAudio k={5} />
       <Intro sub="第二個學習角色" title="AI Learning Coach　錯題分析" until={L(1)} />
-      <Persona src="think" from={10} to={L(1)} right={110} top={300} h={720} flip />
+      <Persona src="think" from={10} to={L(1)} flip />
       <div style={{ position: 'absolute', left: 96, top: 196, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(1), 26) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 28 }}>10 / 27　模擬測驗 100 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目一　答對 {num(f, L(1) + 10, L(1) + 40, 45)} 題</Pill>

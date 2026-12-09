@@ -117,22 +117,23 @@ export const Intro: React.FC<{ title: string; sub: string; until: number }> = ({
   const f = useCurrentFrame();
   const o = Math.min(seg(f, 14, 40), 1 - seg(f, until - 14, until));
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', opacity: o, transform: `translateY(${(1 - seg(f, 14, 44)) * 24}px)` }}>
+    <div style={{ position: 'absolute', left: 96, width: 1240, top: 330, textAlign: 'left', opacity: o, transform: `translateY(${(1 - seg(f, 14, 44)) * 24}px)` }}>
       <div style={{ fontSize: 40, color: C.gold, letterSpacing: 6, fontWeight: 700 }}>{sub}</div>
-      <div style={{ fontSize: 96, fontWeight: 700, marginTop: 18 }}>{title}</div>
+      <div style={{ fontSize: 84, fontWeight: 700, marginTop: 18, lineHeight: 1.25 }}>{title}</div>
     </div>
   );
 };
 
-/** 人物立像（白底圖用 multiply 融入米色背景），進出場淡入淡出 + 輕微浮動 */
-export const Persona: React.FC<{ src: string; from: number; to?: number; right?: number; top?: number; h?: number; flip?: boolean }> = ({ src, from, to = 99999, right = 110, top = 190, h = 760, flip = false }) => {
+/** 人物肖像面板：圓角金色漸層底 + 邊框陰影，人物貼底裁切，和頁面卡片同一套語言 */
+const POSE_POS: Record<string, string> = { cheer: 'center 8%', think: 'center 12%', read: 'center 30%' };
+export const Persona: React.FC<{ src: string; from: number; to?: number; right?: number; top?: number; w?: number; h?: number; flip?: boolean }> = ({ src, from, to = 99999, right = 96, top = 190, w = 470, h = 650, flip = false }) => {
   const f = useCurrentFrame();
   const o = Math.min(seg(f, from, from + 24), 1 - seg(f, to - 18, to));
-  const bob = Math.sin((f - from) / 38) * 6;
+  const k = seg(f, from, from + 34, E.back);
   return (
-    <div style={{ position: 'absolute', right, top, height: h, opacity: o, transform: `translateY(${(1 - seg(f, from, from + 30)) * 36 + bob}px)` }}>
-      <div style={{ position: 'absolute', left: '50%', top: '46%', width: h * 0.72, height: h * 0.72, marginLeft: -h * 0.36, marginTop: -h * 0.36, borderRadius: '50%', background: `radial-gradient(circle, ${C.goldSoft} 0%, rgba(235,221,184,0) 70%)` }} />
-      <img src={staticFile(`img/${src}.png`)} style={{ position: 'relative', height: '100%', transform: flip ? 'scaleX(-1)' : undefined }} />
+    <div style={{ position: 'absolute', right, top, width: w, height: h, opacity: o, transform: `translateY(${(1 - k) * 50}px) scale(${lerp(k, 0.96, 1)})`, borderRadius: 36, overflow: 'hidden', border: `2px solid ${C.line}`, background: 'linear-gradient(180deg, #F8EFD3 0%, #EFDFB6 100%)', boxShadow: '0 22px 50px rgba(142,106,42,.24)' }}>
+      <div style={{ position: 'absolute', left: '50%', top: '38%', width: w * 1.1, height: w * 1.1, marginLeft: -w * 0.55, marginTop: -w * 0.55, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,251,238,.95) 0%, rgba(255,251,238,0) 68%)' }} />
+      <img src={staticFile(`img/${src}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: POSE_POS[src] || 'center top', transform: flip ? 'scaleX(-1)' : undefined }} />
     </div>
   );
 };

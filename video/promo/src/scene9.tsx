@@ -105,7 +105,7 @@ export const Scene9: React.FC = () => {
         </Card>
       </div>
       {/* 結尾品牌 */}
-      <Persona src="cheer" from={L(4) + 20} right={150} top={150} h={850} />
+      <Persona src="cheer" from={L(4) + 20} />
       <div style={{ position: 'absolute', inset: 0, display: 'grid', alignItems: 'center', paddingLeft: 120, textAlign: 'left', opacity: end, zIndex: 5, pointerEvents: 'none' }}>
         <div>
           <div style={{ fontSize: 30, color: C.gold, letterSpacing: 6, fontWeight: 700 }}>MINI AI LEARNING SERIES　EP.01</div>
