@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { C, Card, E, LS, Pill, SceneAudio, Sfx, Shell, clauses, lerp, rise, seg } from './kit';
+import { C, Card, Persona, E, LS, Pill, SceneAudio, Sfx, Shell, clauses, lerp, rise, seg } from './kit';
 
 const RX = 340, RY = 185;
 const pt = (t: number) => ({ x: RX * Math.sin(t), y: -RY * Math.cos(t) });
@@ -19,7 +19,7 @@ const NODES = [
   { k: 'C', en: 'CHECK', zh: '錯題與盲測', t: Math.PI, kw: 'Check' },
   { k: 'A', en: 'ACT', zh: '調整與考前收斂', t: Math.PI * 1.5, kw: 'Act' },
 ];
-const TOOLKIT = ['個人化讀書計畫', '官方考綱與資源整合', '深度錯題診斷', '變形題與無選項盲測', '考前動態進度調整', '考前 30 分鐘快速複習', 'AI 題庫與答案品質檢核'];
+const TOOLKIT = ['備考專案規劃', '資源盤點與知識整合', '錯題根因診斷', '變形盲測與理解驗證', '動態調整複習計畫', '考前知識收斂', 'AI 出題品質檢核'];
 
 export const Scene9: React.FC = () => {
   const f = useCurrentFrame();
@@ -105,10 +105,11 @@ export const Scene9: React.FC = () => {
         </Card>
       </div>
       {/* 結尾品牌 */}
-      <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', opacity: end, zIndex: 5 }}>
+      <Persona src="cheer" from={L(4) + 20} right={150} top={150} h={850} />
+      <div style={{ position: 'absolute', inset: 0, display: 'grid', alignItems: 'center', paddingLeft: 120, textAlign: 'left', opacity: end, zIndex: 5, pointerEvents: 'none' }}>
         <div>
           <div style={{ fontSize: 30, color: C.gold, letterSpacing: 6, fontWeight: 700 }}>MINI AI LEARNING SERIES　EP.01</div>
-          <div style={{ fontSize: 110, fontWeight: 700, marginTop: 20, transform: `scale(${lerp(end, 0.94, 1)})` }}>Mini AI Learning Loop</div>
+          <div style={{ fontSize: 96, fontWeight: 700, marginTop: 20, transform: `scale(${lerp(end, 0.94, 1)})` }}>Mini AI Learning Loop</div>
           <div style={{ fontSize: 44, marginTop: 20 }}>用營運智慧的思維，管理自己的考照專案</div>
           <div style={{ fontSize: 30, color: C.gold, marginTop: 34, letterSpacing: 4 }}>Warm Intelligence · Graceful Confidence</div>
         </div>

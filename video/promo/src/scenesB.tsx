@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { Arrow, Intro, C, Card, E, FONT, Key, LS, LE, N, Pill, SceneAudio, Sfx, Shell, clamp01, lerp, rand, rise, seg, sceneFrames, clauses } from './kit';
+import { Arrow, Intro, Persona, C, Card, E, FONT, Key, LS, LE, N, Pill, SceneAudio, Sfx, Shell, clamp01, lerp, rand, rise, seg, sceneFrames, clauses } from './kit';
 
 const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg(f, a, b, E.out));
 
@@ -16,6 +16,7 @@ export const Scene6: React.FC = () => {
     <Shell k={6} no="06" title="考前 30 分鐘，做減法" sub="考前複習助理">
       <SceneAudio k={6} />
       <Intro sub="第三個學習角色" title="考前複習助理　做減法" until={LS(6, 1)} />
+      <Persona src="read" from={10} to={LS(6, 1)} right={110} top={300} h={700} flip />
       <div style={{ position: 'absolute', left: 96, top: 190, display: 'flex', gap: 24, alignItems: 'center', ...rise(f, LS(6, 1), 26) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 30 }}>{num(f, LS(6, 1), LS(6, 1) + 36, 37)} 頁完整複習資料</Pill>
         <Pill bg={C.goldSoft} style={{ fontSize: 30 }}>{num(f, LS(6, 1) + 8, LS(6, 1) + 50, 233)} 個知識點</Pill>
@@ -75,6 +76,7 @@ export const Scene7: React.FC = () => {
     <Shell k={7} no="07" title="BI 與 OI：看目的，不只看工具" sub="知識分享">
       <SceneAudio k={7} />
       <Intro sub="值得特別掌握的考試觀念" title="BI　與　OI" until={LS(7, 1)} />
+      <Persona src="think" from={10} to={LS(7, 1)} right={110} top={300} h={720} />
       {col(96, LS(7, 1), 'BI', 'Business Intelligence', '商業智慧', '分析與決策', ['每月維修成本', '產品報修率', '年度保固費用'], C.blue, C.ink)}
       {col(1104, LS(7, 3), 'OI', 'Operational Intelligence', '營運智慧', '監控與行動', ['持續監控維修工單', '異常即時警示', '協助啟動處理流程'], C.tealSoft, C.teal)}
       <div style={{ position: 'absolute', left: 836, top: 380, width: 260, textAlign: 'center', opacity: br }}>
@@ -129,7 +131,7 @@ export const Scene8: React.FC = () => {
   return (
     <Shell k={8} no="08" title="考後驗證：當初的策略有效嗎？">
       <SceneAudio k={8} />
-      <div style={{ position: 'absolute', left: 260, top: 250, width: 1400, opacity: A * seg(f, L(0), L(0) + 24) }}>
+      <div style={{ position: 'absolute', left: 120, top: 250, width: 1100, opacity: A * seg(f, L(0), L(0) + 24) }}>
         {[{ t: '考後自我預估（科目一）', v: '96–98', w: 0.98, c: C.goldSoft, tc: C.goldDeep, at: L(0) + 20 }, { t: '正式成績（科目一）', v: '90', w: 0.9, c: C.teal, tc: '#fff', at: L(0) + 60 }].map((b) => (
           <div key={b.t} style={{ marginBottom: 48 }}>
             <div style={{ fontSize: 34, fontWeight: 700, marginBottom: 12, ...rise(f, b.at, 22, 8) }}>{b.t}</div>
@@ -138,6 +140,7 @@ export const Scene8: React.FC = () => {
         ))}
         <div style={{ fontSize: 34, color: C.rose, fontWeight: 700, ...rise(f, L(1), 26) }}>我以為理解了的觀念，是不是仍有盲點？</div>
       </div>
+      <Persona src="think" from={10} to={L(2) + 14} right={140} top={200} h={760} />
       <div style={{ position: 'absolute', left: 150, top: 220, width: 1620, opacity: B, transform: `translateY(${(1 - B) * 20}px)` }}>
         <div style={{ fontSize: 30, color: C.gold, fontWeight: 700, marginBottom: 20 }}>100 題交叉驗證矩陣：正式考題 × 考前資料</div>
         <Bars f={f} at={L(2) + 14} />

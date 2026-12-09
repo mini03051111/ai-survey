@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame, interpolate } from 'remotion';
-import { Arrow, Intro, C, Card, E, Key, LS, N, Pill, SceneAudio, Sfx, Shell, lerp, rise, seg, sceneFrames } from './kit';
+import { Arrow, Intro, Persona, C, Card, E, Key, LS, N, Pill, SceneAudio, Sfx, Shell, lerp, rise, seg, sceneFrames } from './kit';
 
 const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg(f, a, b, E.out));
 
@@ -13,9 +13,8 @@ export const Scene1: React.FC = () => {
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
       <Sfx src="impact-cine-big.mp3" at={l2 + 30} vol={0.2} />
-      <div style={{ position: 'absolute', right: 96, top: 190, width: 880, height: 640, borderRadius: 34, overflow: 'hidden', boxShadow: '0 24px 60px rgba(142,106,42,.28)', border: `3px solid ${C.goldSoft}`, ...rise(f, 6, 34, 20) }}>
-        <Img src={staticFile('img/presenter.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 40%', transform: `scale(${zoom})`, transformOrigin: '35% 40%' }} />
-      </div>
+      <Persona src="think" from={10} to={l2 - 6} right={150} top={180} h={780} />
+      <Persona src="cheer" from={l2 - 6} right={190} top={170} h={800} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 800 }}>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>如何有系統地<br />準備一張證照？</div>
         <div style={{ marginTop: 26, ...rise(f, l1, 26) }}>
@@ -90,13 +89,14 @@ export const Scene3: React.FC = () => {
   return (
     <Shell k={3} no="03" title="善用資源與共學精神">
       <SceneAudio k={3} />
-      <div style={{ position: 'absolute', left: 96, right: 96, top: 200, display: 'flex', gap: 36 }}>
+      <Persona src="read" from={10} right={90} top={200} h={640} />
+      <div style={{ position: 'absolute', left: 96, right: 620, top: 200, display: 'flex', gap: 28 }}>
         {cards.map((c) => {
           const k = seg(f, c.at, c.at + 30, E.back);
           return (
-            <Card key={c.n} style={{ flex: 1, height: 520, padding: 40, background: c.c, opacity: seg(f, c.at, c.at + 14), transform: `translateY(${(1 - k) * 70}px) scale(${lerp(k, 0.94, 1)})` }}>
+            <Card key={c.n} style={{ flex: 1, height: 520, padding: 30, background: c.c, opacity: seg(f, c.at, c.at + 14), transform: `translateY(${(1 - k) * 70}px) scale(${lerp(k, 0.94, 1)})` }}>
               <div style={{ width: 74, height: 74, borderRadius: '50%', background: C.ink, color: '#fff', fontSize: 40, display: 'grid', placeItems: 'center', fontWeight: 700 }}>{c.n}</div>
-              <div style={{ fontSize: 48, fontWeight: 700, marginTop: 26 }}>{c.t}</div>
+              <div style={{ fontSize: 40, fontWeight: 700, marginTop: 26 }}>{c.t}</div>
               <div style={{ marginTop: 28, display: 'grid', gap: 18 }}>
                 {c.items.map((it, i) => (
                   <div key={it} style={{ fontSize: 34, color: C.ink, display: 'flex', gap: 14, alignItems: 'center', ...rise(f, c.at + 24 + i * 12, 20, 10) }}>
@@ -108,7 +108,7 @@ export const Scene3: React.FC = () => {
           );
         })}
       </div>
-      <div style={{ position: 'absolute', left: 96, right: 96, top: 748, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22, ...rise(f, LS(3, 4), 28) }}>
+      <div style={{ position: 'absolute', left: 96, right: 620, top: 748, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center', gap: 22, ...rise(f, LS(3, 4), 28) }}>
         <Pill bg={C.tealSoft} color={C.teal}>共學資源</Pill><span style={{ fontSize: 40, color: C.gold }}>＋</span>
         <Pill bg={C.goldSoft}>AI 補足知識缺口</Pill><span style={{ fontSize: 40, color: C.gold }}>＝</span>
         <Pill bg={C.ink} color="#FFF9EC">不必重複造輪子</Pill>
@@ -188,15 +188,16 @@ export const Scene5: React.FC = () => {
     <Shell k={5} no="05" title="答對，不代表真正理解" sub="錯題分析與變形盲測">
       <SceneAudio k={5} />
       <Intro sub="第二個學習角色" title="AI Learning Coach　錯題分析" until={L(1)} />
+      <Persona src="think" from={10} to={L(1)} right={110} top={300} h={720} flip />
       <div style={{ position: 'absolute', left: 96, top: 196, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(1), 26) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 28 }}>10 / 27　模擬測驗 100 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目一　答對 {num(f, L(1) + 10, L(1) + 40, 45)} 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目二　答對 {num(f, L(1) + 20, L(1) + 50, 43)} 題</Pill>
       </div>
-      <Step at={L(3)} x={96} no="1" t="原始錯題" c={C.roseSoft}>
+      <Step at={L(2)} x={96} no="1" t="原始錯題" c={C.roseSoft}>
         <div style={{ fontSize: 34, marginTop: 24 }}>題目：攝氏溫度屬於哪種尺度？</div>
         <div style={{ fontSize: 34, marginTop: 16, color: C.rose, fontWeight: 700 }}>我選：比例尺度 ✗</div>
-        <div style={{ fontSize: 34, marginTop: 16, color: C.teal, fontWeight: 700, ...rise(f, L(3) + 50, 20, 8) }}>解析：區間尺度 ✓</div>
+        <div style={{ fontSize: 34, marginTop: 16, color: C.teal, fontWeight: 700, ...rise(f, L(3), 20, 8) }}>解析：區間尺度 ✓</div>
       </Step>
       {arrow(644, L(4) - 6)}
       <Step at={L(4)} x={690} no="2" t="變形測驗" c={C.sand}>
