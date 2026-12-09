@@ -157,7 +157,6 @@ export const Scene8: React.FC = () => {
           ))}
         </div>
       </div>
-      <Key text="考照不是學習的終點，而是改善的起點" at={L(6) + 10} style={{ bottom: 150 }} />
     </Shell>
   );
 };
