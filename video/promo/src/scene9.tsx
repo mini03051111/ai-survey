@@ -44,11 +44,8 @@ export const Scene9: React.FC = () => {
   return (
     <Shell k={9} no="09" title="PDCA 與免費學習資源">
       <SceneAudio k={9} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
-      <Sfx src="swoosh-slow.mp3" at={L(1)} vol={0.3} />
-      <Sfx src="light-aura.mp3" at={L(2) + 14} vol={0.35} />
-      <Sfx src="impact-cine-big.mp3" at={L(4) + 14} vol={0.5} />
-      <Sfx src="sparkle-touch.mp3" at={L(4) + 50} vol={0.5} />
+      <Sfx src="impact-cine-big.mp3" at={L(4) + 14} vol={0.25} />
+      <Sfx src="sparkle-touch.mp3" at={L(4) + 50} vol={0.25} />
       <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, #F3E6C4 0%, #F3E6C4 ${wipeStop}%, transparent ${wipeStop + 0.2}%)` }} />
       {/* 開場文字 */}
       <div style={{ position: 'absolute', left: 96, top: 250, width: 800, ...rise(f, L(0), 28), opacity: seg(f, L(0), L(0) + 26) * (1 - sh) }}>

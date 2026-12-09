@@ -12,8 +12,7 @@ export const Scene1: React.FC = () => {
   return (
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
-      <Sfx src="impact-cine-big.mp3" at={l2 + 30} vol={0.35} />
+      <Sfx src="impact-cine-big.mp3" at={l2 + 30} vol={0.2} />
       <div style={{ position: 'absolute', right: 96, top: 190, width: 880, height: 640, borderRadius: 34, overflow: 'hidden', boxShadow: '0 24px 60px rgba(142,106,42,.28)', border: `3px solid ${C.goldSoft}`, ...rise(f, 6, 34, 20) }}>
         <Img src={staticFile('img/presenter.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 40%', transform: `scale(${zoom})`, transformOrigin: '35% 40%' }} />
       </div>
@@ -48,7 +47,6 @@ export const Scene2: React.FC = () => {
   return (
     <Shell k={2} no="02" title="我的背景與考照成果">
       <SceneAudio k={2} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 640 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 28, ...rise(f, LS(2, 0), 26) }}>
           <div style={{ width: 260, height: 260, borderRadius: '50%', overflow: 'hidden', border: `5px solid ${C.goldSoft}`, position: 'relative', flex: 'none', boxShadow: '0 14px 34px rgba(142,106,42,.25)' }}>
@@ -92,7 +90,6 @@ export const Scene3: React.FC = () => {
   return (
     <Shell k={3} no="03" title="善用資源與共學精神">
       <SceneAudio k={3} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
       <div style={{ position: 'absolute', left: 96, right: 96, top: 200, display: 'flex', gap: 36 }}>
         {cards.map((c) => {
           const k = seg(f, c.at, c.at + 30, E.back);
@@ -132,7 +129,6 @@ export const Scene4: React.FC = () => {
   return (
     <Shell k={4} no="04" title="讓 AI 成為學習專案管理者" sub="讀書計畫管理者">
       <SceneAudio k={4} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 700 }}>
         <div style={{ position: 'absolute', left: X0, top: Y - 3, width: (X1 - X0), height: 6, background: C.line, borderRadius: 3, opacity: seg(f, LS(4, 1), LS(4, 1) + 20) }} />
         <div style={{ position: 'absolute', left: X0, top: Y - 3, width: (X1 - X0) * prog, height: 6, background: C.gold, borderRadius: 3 }} />
@@ -192,7 +188,6 @@ export const Scene5: React.FC = () => {
     <Shell k={5} no="05" title="答對，不代表真正理解" sub="錯題分析與變形盲測">
       <SceneAudio k={5} />
       <Intro sub="第二個學習角色" title="AI Learning Coach　錯題分析" until={L(1)} />
-      <Sfx src="swoosh-slow.mp3" at={0} vol={0.3} />
       <div style={{ position: 'absolute', left: 96, top: 196, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(1), 26) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 28 }}>10 / 27　模擬測驗 100 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目一　答對 {num(f, L(1) + 10, L(1) + 40, 45)} 題</Pill>
