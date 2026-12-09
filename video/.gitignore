@@ -1,0 +1,7 @@
+node_modules/
+tts/vits-melo-tts-zh_en/
+tts/*.tar.bz2
+tts/__pycache__/
+promo/out/*.mp4
+promo/out/qa/
+promo/public/audio/*.wav
