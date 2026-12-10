@@ -8,20 +8,21 @@ const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg
 export const Scene1: React.FC = () => {
   const f = useCurrentFrame();
   const zoom = lerp(f / sceneFrames(1), 1.03, 1.13);
-  const l1 = LS(1, 1), l2 = LS(1, 2), l3 = LS(1, 3);
+  const l0 = LS(1, 0), l1 = LS(1, 1), l2 = LS(1, 2), l3 = LS(1, 3);
   return (
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
-      <Sfx src="impact-cine-big.mp3" at={l2 + 30} vol={0.2} />
-      <Persona src="think" from={10} to={l2 - 6} />
-      <Persona src="cheer" from={l2 - 6} />
+      <Sfx src="impact-cine-big.mp3" at={l0 + 8} vol={0.2} />
+      <Persona src="cheer" from={10} to={l1 - 6} />
+      <Persona src="think" from={l1 - 6} to={l3 - 6} />
+      <Persona src="cheer" from={l3 - 6} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 800 }}>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>如何有系統地<br />準備一張證照？</div>
-        <div style={{ marginTop: 26, ...rise(f, l1, 26) }}>
+        <div style={{ marginTop: 26, ...rise(f, l2, 26) }}>
           <Pill bg={C.blue} color={C.ink} style={{ fontSize: 28 }}>2026.10.31　iPAS 營運智慧分析師 ＋ 資安工程師</Pill>
         </div>
-        <div style={{ display: 'flex', gap: 28, marginTop: 34, ...rise(f, l2, 26) }}>
-          {[{ n: 90, s: '營運智慧概論', a: l2 + 6 }, { n: 92, s: '經營管理數位化概論', a: l2 + 16 }].map((x) => (
+        <div style={{ display: 'flex', gap: 28, marginTop: 34, ...rise(f, l0, 26) }}>
+          {[{ n: 90, s: '營運智慧概論', a: l0 + 6 }, { n: 92, s: '經營管理數位化概論', a: l0 + 16 }].map((x) => (
             <Card key={x.n} style={{ padding: '18px 34px', width: 330, textAlign: 'center' }}>
               <div style={{ fontSize: 112, fontWeight: 700, color: C.gold, lineHeight: 1 }}>{num(f, x.a, x.a + 40, x.n)}</div>
               <div style={{ fontSize: 26, color: C.sub, marginTop: 6 }}>{x.s}</div>

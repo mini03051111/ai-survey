@@ -3,7 +3,7 @@ import asyncio, os, subprocess, tempfile, wave
 import edge_tts
 
 VOICE = os.environ.get("TTS_VOICE", "zh-TW-HsiaoChenNeural")
-RATE = os.environ.get("TTS_RATE", "-4%")
+RATE = os.environ.get("TTS_RATE", "+6%")
 PROXY = os.environ.get("HTTPS_PROXY") or None
 
 def gen(text, path, speed=None):
