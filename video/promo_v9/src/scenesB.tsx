@@ -104,9 +104,9 @@ const Bars: React.FC<{ f: number; at: number }> = ({ f, at }) => {
         const rk = seg(f, at + ri * 22, at + ri * 22 + 60, E.out);
         return (
           <div key={r.t}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32, fontWeight: 700 }}><span>{r.t}</span><span style={{ color: C.teal }}>{r.sum} 含部分涵蓋</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32, fontWeight: 700 }}><span>{r.t}</span><span style={{ color: C.teal, opacity: rk }}>{r.sum} 含部分涵蓋</span></div>
             <div style={{ display: 'flex', height: 54, borderRadius: 27, overflow: 'hidden', marginTop: 10, background: '#E9E2D2' }}>
-              {r.d.map((v, i) => <div key={i} style={{ width: `${v * rk}%`, background: col[i], color: '#fff', fontSize: 24, display: 'grid', placeItems: 'center' }}>{v >= 8 ? v : ''}</div>)}
+              {r.d.map((v, i) => <div key={i} style={{ width: `${v * rk}%`, background: col[i], color: '#fff', fontSize: 24, display: 'grid', placeItems: 'center' }}>{v * rk >= 8 ? v : ''}</div>)}
             </div>
           </div>
         );
@@ -121,9 +121,9 @@ const Bars: React.FC<{ f: number; at: number }> = ({ f, at }) => {
 export const Scene8: React.FC = () => {
   const f = useCurrentFrame();
   const L = (i: number) => LS(8, i);
-  const A = 1 - seg(f, L(2) - 10, L(2) + 14);        // 預估 vs 實際
-  const B = seg(f, L(2) + 4, L(2) + 30) * (1 - seg(f, L(5) - 6, L(5) + 20)); // 覆蓋率
-  const Cc = seg(f, L(5) + 4, L(5) + 40);              // 信心校準矩陣
+  const A = 1 - seg(f, L(2) - 10, L(2) + 14);
+  const B = seg(f, L(2) + 4, L(2) + 30) * (1 - seg(f, L(6) - 6, L(6) + 20));
+  const Cc = seg(f, L(6) + 4, L(6) + 40);
   const quad = [
     ['高信心 ＋ 答對', '穩定掌握', C.tealSoft, C.teal], ['高信心 ＋ 答錯', '潛在盲點', C.roseSoft, C.rose],
     ['低信心 ＋ 答對', '尚待驗證', C.sand, C.goldDeep], ['低信心 ＋ 答錯', '知識缺口', C.lav, C.ink],
@@ -132,30 +132,32 @@ export const Scene8: React.FC = () => {
     <Shell k={8} no="08" title="考後驗證：當初的策略有效嗎？">
       <SceneAudio k={8} />
       <div style={{ position: 'absolute', left: 120, top: 250, width: 1100, opacity: A * seg(f, L(0), L(0) + 24) }}>
-        {[{ t: '考後自我預估（科目一）', v: '96–98', w: 0.98, c: C.goldSoft, tc: C.goldDeep, at: L(0) + 20 }, { t: '正式成績（科目一）', v: '90', w: 0.9, c: C.teal, tc: '#fff', at: L(0) + 60 }].map((b) => (
-          <div key={b.t} style={{ marginBottom: 48 }}>
-            <div style={{ fontSize: 34, fontWeight: 700, marginBottom: 12, ...rise(f, b.at, 22, 8) }}>{b.t}</div>
-            <div style={{ height: 96, width: `${b.w * 100 * seg(f, b.at, b.at + 40, E.out)}%`, background: b.c, borderRadius: 24, color: b.tc, fontSize: 64, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '0 34px' }}>{b.v}</div>
+        {[{ t: '考後自我預估（科目一）', v: '96–98', w: 0.98, c: C.goldSoft, tc: C.goldDeep, at: L(0) + 20 }, { t: '正式成績（科目一）', v: '90', w: 0.9, c: C.teal, tc: '#fff', at: L(0) + 60 }].map((x) => (
+          <div key={x.t} style={{ marginBottom: 48 }}>
+            <div style={{ fontSize: 34, fontWeight: 700, marginBottom: 12, ...rise(f, x.at, 22, 8) }}>{x.t}</div>
+            <div style={{ height: 96, width: `${x.w * 100 * seg(f, x.at, x.at + 40, E.out)}%`, background: x.c, borderRadius: 24, color: x.tc, fontSize: 64, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '0 34px' }}>{x.v}</div>
           </div>
         ))}
-        <div style={{ fontSize: 34, color: C.rose, fontWeight: 700, ...rise(f, L(1), 26) }}>我以為理解了的觀念，是不是仍有盲點？</div>
+        <div style={{ fontSize: 40, color: C.rose, fontWeight: 700, ...rise(f, L(1), 26) }}>我以為懂了，真的懂了嗎？</div>
       </div>
       <Persona src="think" from={10} to={L(2) + 14} />
-      <div style={{ position: 'absolute', left: 150, top: 220, width: 1620, opacity: B, transform: `translateY(${(1 - B) * 20}px)` }}>
-        <div style={{ fontSize: 30, color: C.gold, fontWeight: 700, marginBottom: 20 }}>100 題交叉驗證矩陣：正式考題 × 考前資料</div>
-        <Bars f={f} at={L(2) + 14} />
+      <div style={{ position: 'absolute', left: 150, top: 200, width: 1620, opacity: B, transform: `translateY(${(1 - B) * 20}px)` }}>
+        <div style={{ fontSize: 30, color: C.gold, fontWeight: 700, marginBottom: 16, opacity: seg(f, L(3), L(3) + 20) }}>100 題裡，有多少題能在考前材料中找到對應？</div>
+        <Bars f={f} at={L(4)} />
+        <div style={{ marginTop: 22, padding: '14px 30px', borderRadius: 20, background: C.ink, color: C.goldSoft, fontSize: 36, fontWeight: 700, display: 'inline-block', ...rise(f, L(5), 24) }}>涵蓋程度 ≠ 分數預測</div>
       </div>
       <div style={{ position: 'absolute', left: 300, top: 200, width: 1320, opacity: Cc, transform: `translateY(${(1 - Cc) * 24}px)` }}>
-        <div style={{ fontSize: 40, fontWeight: 700, textAlign: 'center' }}>有信心，就一定答對嗎？</div>
-        <div style={{ fontSize: 24, color: C.sub, textAlign: 'center', marginTop: 6 }}>重測分析框架，非已完成的個人重測結果</div>
+        <div style={{ fontSize: 40, fontWeight: 700, textAlign: 'center' }}>下一次：記錄信心程度，優先複盤「高信心答錯」</div>
+        <div style={{ fontSize: 24, color: C.sub, textAlign: 'center', marginTop: 6 }}>下次可用的檢查方法，非實測結果</div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22, marginTop: 28 }}>
-          {quad.map(([a, b, bg, c], i) => (
-            <Card key={a} style={{ background: bg as string, padding: '30px 36px', height: 190, opacity: seg(f, L(5) + 20 + i * 14, L(5) + 44 + i * 14) }}>
+          {quad.map(([a, b2, bg, c], i) => (
+            <Card key={a} style={{ background: bg as string, padding: '30px 36px', height: 170, border: i === 1 ? `4px solid ${C.rose}` : undefined, opacity: seg(f, L(6) + 20 + i * 14, L(6) + 44 + i * 14) }}>
               <div style={{ fontSize: 34, fontWeight: 700, color: c as string }}>{a}</div>
-              <div style={{ fontSize: 52, fontWeight: 700, marginTop: 10 }}>{b}</div>
+              <div style={{ fontSize: 52, fontWeight: 700, marginTop: 10 }}>{b2}</div>
             </Card>
           ))}
         </div>
+        <div style={{ textAlign: 'center', marginTop: 26, fontSize: 38, fontWeight: 700, color: C.goldDeep, ...rise(f, L(7), 26) }}>考照不是學習的終點，而是改善的起點</div>
       </div>
     </Shell>
   );

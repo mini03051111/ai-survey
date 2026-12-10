@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { C, Card, Persona, faceImg, E, LS, Pill, SceneAudio, Sfx, Shell, clauses, lerp, rise, seg } from './kit';
+import { C, Card, Persona, faceImg, E, LS, Pill, SceneAudio, Sfx, Shell, lerp, rise, seg } from './kit';
 
 const RX = 340, RY = 185;
 const pt = (t: number) => ({ x: RX * Math.sin(t), y: -RY * Math.cos(t) });
@@ -24,8 +24,8 @@ const TOOLKIT = ['備考專案規劃', '資源盤點與知識整合', '錯題根
 export const Scene9: React.FC = () => {
   const f = useCurrentFrame();
   const L = (i: number) => LS(9, i);
-  const cl = clauses(9).filter((c) => c.from >= L(1) && c.from < L(2));
-  const startOf = (kw: string) => (cl.find((c) => c.text.startsWith(kw)) || { from: L(1) + 40 }).from;
+  const d1 = L(2) - L(1);
+  const startOf = (kw: string) => L(1) + Math.round(d1 * ({ Plan: 0.02, Do: 0.25, Check: 0.5, Act: 0.78 } as Record<string, number>)[kw]);
 
   const sh = seg(f, L(1), L(1) + 34, E.inOut);              // 主體縮入 + 對角擦除
   const wipeStop = lerp(seg(f, L(1) + 4, L(1) + 30, E.inOut), -40, 140);
@@ -103,7 +103,6 @@ export const Scene9: React.FC = () => {
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 16, fontSize: 24, color: C.sub }}>下載連結：見影片說明欄</div>
         </Card>
       </div>
       {/* 結尾品牌 */}

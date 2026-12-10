@@ -4,34 +4,36 @@ import { Arrow, FaceCircle, Intro, NotionShot, Persona, C, Card, E, Key, LS, N, 
 
 const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg(f, a, b, E.out));
 
-/* ---------- Scene 1 開場 ---------- */
+/* ---------- Scene 1 開場（V9：鉤子 → 成果 → 反差 → 問題 → 觀看價值） ---------- */
 export const Scene1: React.FC = () => {
   const f = useCurrentFrame();
-  const zoom = lerp(f / sceneFrames(1), 1.03, 1.13);
-  const l0 = LS(1, 2), l1 = LS(1, 3), l2 = LS(1, 3), l3 = LS(1, 4);
+  const L = (i: number) => LS(1, i);
   return (
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
-      <Sfx src="impact-cine-big.mp3" at={l0 + 8} vol={0.2} />
-      <Persona src="think" from={10} to={LS(1, 2) - 6} />
-      <Persona src="cheer" from={LS(1, 2) - 6} />
-      <div style={{ position: 'absolute', left: 96, top: 200, width: 800 }}>
-        <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>如何有系統地<br />準備一張證照？</div>
-        <div style={{ marginTop: 26, ...rise(f, l2, 26) }}>
-          <Pill bg={C.blue} color={C.ink} style={{ fontSize: 28 }}>2026.10.31　iPAS 營運智慧分析師 ＋ 資安工程師</Pill>
-        </div>
-        <div style={{ display: 'flex', gap: 28, marginTop: 34, ...rise(f, l0, 26) }}>
-          {[{ n: 90, s: '營運智慧概論', a: l0 + 6 }, { n: 92, s: '經營管理數位化概論', a: l0 + 16 }].map((x) => (
-            <Card key={x.n} style={{ padding: '18px 34px', width: 330, textAlign: 'center' }}>
-              <div style={{ fontSize: 112, fontWeight: 700, color: C.gold, lineHeight: 1 }}>{num(f, x.a, x.a + 40, x.n)}</div>
-              <div style={{ fontSize: 26, color: C.sub, marginTop: 6 }}>{x.s}</div>
+      <Sfx src="impact-cine-big.mp3" at={L(1) + 8} vol={0.2} />
+      <Persona src="think" from={10} to={L(1) - 6} />
+      <Persona src="cheer" from={L(1) - 6} to={L(3) - 6} />
+      <Persona src="think" from={L(3) - 6} to={L(4) - 6} />
+      <Persona src="cheer" from={L(4) - 6} />
+      <div style={{ position: 'absolute', left: 96, top: 190, width: 1150 }}>
+        <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>你知道營運智慧分析師<br />這張證照嗎？</div>
+        <div style={{ display: 'flex', gap: 24, marginTop: 28, ...rise(f, L(1), 26) }}>
+          {[{ n: 90, s: '營運智慧概論（科目一）', a: L(1) + 6 }, { n: 92, s: '經營管理數位化概論（科目二）', a: L(1) + 16 }].map((x) => (
+            <Card key={x.n} style={{ padding: '14px 28px', width: 420, textAlign: 'center' }}>
+              <div style={{ fontSize: 100, fontWeight: 700, color: C.gold, lineHeight: 1 }}>{num(f, x.a, x.a + 40, x.n)}</div>
+              <div style={{ fontSize: 24, color: C.sub, marginTop: 6 }}>{x.s}</div>
             </Card>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 14, marginTop: 34, ...rise(f, l3, 26) }}>
-          {['有規劃', '有驗證', '持續改善'].map((t, i) => (
-            <div key={t} style={{ ...rise(f, l3 + 20 + i * 14, 22, 14) }}><Pill bg={C.tealSoft} color={C.teal}>{t}</Pill></div>
-          ))}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 24, ...rise(f, L(2), 26) }}>
+          <Pill bg={C.goldSoft} style={{ fontSize: 30 }}>科目一　預估 96–98</Pill>
+          <Arrow size={60} />
+          <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 30 }}>正式 90</Pill>
+        </div>
+        <div style={{ marginTop: 26, padding: '22px 34px', borderRadius: 24, background: C.ink, width: 1000, ...rise(f, L(3), 28) }}>
+          <div style={{ fontSize: 50, fontWeight: 700, color: C.goldSoft }}>答對了，真的懂了嗎？</div>
+          <div style={{ fontSize: 28, color: '#FFF9EC', marginTop: 8, ...rise(f, L(4), 24, 10) }}>用 AI 規劃備考、練習、驗證理解</div>
         </div>
       </div>
     </Shell>
@@ -166,56 +168,72 @@ export const Scene4: React.FC = () => {
   );
 };
 
-/* ---------- Scene 5 錯題分析與變形盲測 ---------- */
+/* ---------- Scene 5 理解驗證（V9：示意重現 AI 變形題與無選項盲測） ---------- */
+const Bubble: React.FC<{ who: 'me' | 'ai'; text: string; at: number; f: number }> = ({ who, text, at, f }) => {
+  const k = seg(f, at, at + 22);
+  const shown = text.slice(0, Math.ceil(text.length * seg(f, at + 6, at + 6 + Math.min(120, text.length * 2.2), (t) => t)));
+  return (
+    <div style={{ display: 'flex', justifyContent: who === 'me' ? 'flex-end' : 'flex-start', opacity: k, transform: `translateY(${(1 - k) * 18}px)` }}>
+      <div style={{ maxWidth: 840, padding: '16px 26px', borderRadius: 22, fontSize: 31, lineHeight: 1.45, background: who === 'me' ? C.ink : C.sand, color: who === 'me' ? '#FFF9EC' : C.ink, border: who === 'me' ? 'none' : `1.5px solid ${C.line}` }}>
+        <div style={{ fontSize: 20, opacity: 0.7, marginBottom: 4 }}>{who === 'me' ? 'Mini' : 'AI'}</div>{shown}
+      </div>
+    </div>
+  );
+};
 export const Scene5: React.FC = () => {
   const f = useCurrentFrame();
   const L = (i: number) => LS(5, i);
-  const Step: React.FC<{ at: number; x: number; no: string; t: string; c: string; children: React.ReactNode }> = ({ at, x, no, t, c, children }) => {
-    const k = seg(f, at, at + 30, E.back);
-    return (
-      <Card style={{ position: 'absolute', left: x, top: 330, width: 540, height: 470, padding: 34, background: c, opacity: seg(f, at, at + 14), transform: `translateY(${(1 - k) * 60}px)` }}>
-        <div style={{ fontSize: 24, color: C.gold, fontWeight: 700, letterSpacing: 2 }}>STEP {no}</div>
-        <div style={{ fontSize: 42, fontWeight: 700, marginTop: 4 }}>{t}</div>
-        {children}
-      </Card>
-    );
-  };
-  const arrow = (x: number, at: number) => (
-    <div style={{ position: 'absolute', left: x, top: 520, opacity: seg(f, at, at + 16), transform: `translateX(${(1 - seg(f, at, at + 20)) * -20}px)` }}><Arrow size={70} /></div>
-  );
+  const chatIn = seg(f, L(4) - 10, L(4) + 14);
+  const chatOut = 1 - seg(f, L(7) - 6, L(7) + 14);
+  const steps = [['原題', L(3)], ['AI 變形題', L(4)], ['無選項', L(6)], ['自己解釋', L(8)]] as const;
+  const cur = steps.reduce((acc, s, i) => (f >= s[1] ? i : acc), -1);
   return (
     <Shell k={5} no="05" title="答對，不代表真正理解" sub="錯題分析與變形盲測">
       <SceneAudio k={5} />
       <Intro sub="第二個學習角色" title="AI Learning Coach　錯題分析" until={L(1)} />
       <Persona src="think" from={10} to={L(1)} flip />
-      <div style={{ position: 'absolute', left: 96, top: 196, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(1), 26) }}>
+      {/* 模考背景 */}
+      <div style={{ position: 'absolute', left: 96, top: 196, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(1), 26), opacity: seg(f, L(1), L(1) + 26) * (1 - seg(f, L(3) - 6, L(3) + 10)) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 28 }}>10 / 27　模擬測驗 100 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目一　答對 {num(f, L(1) + 10, L(1) + 40, 45)} 題</Pill>
         <Pill bg={C.tealSoft} color={C.teal} style={{ fontSize: 28 }}>科目二　答對 {num(f, L(1) + 20, L(1) + 50, 43)} 題</Pill>
       </div>
-      <Step at={L(2)} x={96} no="1" t="原始錯題" c={C.roseSoft}>
-        <div style={{ fontSize: 34, marginTop: 24 }}>題目：攝氏溫度屬於哪種尺度？</div>
-        <div style={{ fontSize: 34, marginTop: 16, color: C.rose, fontWeight: 700 }}>我選：比例尺度 ✗</div>
-        <div style={{ fontSize: 34, marginTop: 16, color: C.teal, fontWeight: 700, ...rise(f, L(3), 20, 8) }}>解析：區間尺度 ✓</div>
-      </Step>
-      {arrow(644, L(4) - 6)}
-      <Step at={L(4)} x={690} no="2" t="變形測驗" c={C.sand}>
-        <div style={{ fontSize: 30, marginTop: 20, color: C.sub }}>保留核心概念，換情境</div>
-        {['保固剩餘天數', '滿意度星級', '開爾文絕對溫度'].map((s, i) => (
-          <div key={s} style={{ marginTop: 16, padding: '12px 22px', borderRadius: 14, background: C.card, fontSize: 34, border: `1.5px solid ${C.line}`, ...rise(f, L(4) + 22 + i * 18, 20, 10) }}>{s} <span style={{ color: C.gold }}>？</span></div>
-        ))}
-      </Step>
-      {arrow(1238, L(6) - 6)}
-      <Step at={L(6)} x={1284} no="3" t="無選項盲測" c={C.tealSoft}>
-        <div style={{ fontSize: 32, marginTop: 24 }}>拿掉所有選項</div>
-        <div style={{ fontSize: 32, marginTop: 10 }}>自己說出<b>答案與理由</b></div>
-        <div style={{ marginTop: 28, height: 130, border: `3px dashed ${C.teal}`, borderRadius: 18, display: 'grid', placeItems: 'center', fontSize: 30, color: C.teal }}>判斷原則：＿＿＿＿＿＿</div>
-      </Step>
-      <div style={{ position: 'absolute', left: 96, top: 830, display: 'flex', gap: 22, alignItems: 'center', ...rise(f, L(7), 28) }}>
-        <Pill bg={C.goldSoft} style={{ fontSize: 30 }}>資料尺度驗收　2 / 3</Pill>
-        <span style={{ fontSize: 30, color: C.sub }}>尚未結案，保留在複習清單</span>
+      <div style={{ position: 'absolute', left: 96, top: 300, fontSize: 54, fontWeight: 700, color: C.goldDeep, opacity: seg(f, L(2), L(2) + 26) * (1 - seg(f, L(3) - 6, L(3) + 12)) }}>熟到能選出答案，一換情境就卡住</div>
+      {/* 單題：攝氏溫度（教學示範題） */}
+      <Card style={{ position: 'absolute', left: 96, top: 290, width: 1100, height: 470, padding: '30px 40px', background: C.roseSoft, opacity: seg(f, L(3), L(3) + 24) * (1 - seg(f, L(4) - 4, L(4) + 14)) }}>
+        <div style={{ fontSize: 24, color: C.gold, fontWeight: 700, letterSpacing: 2 }}>教學示範題</div>
+        <div style={{ fontSize: 46, fontWeight: 700, marginTop: 6 }}>攝氏溫度屬於哪一種衡量尺度？</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 24 }}>
+          {[['名目尺度', ''], ['順序尺度', ''], ['區間尺度', 'ok'], ['比例尺度', 'bad']].map(([t, m], i) => (
+            <div key={t} style={{ padding: '14px 22px', borderRadius: 16, fontSize: 34, background: m === 'ok' ? C.tealSoft : m === 'bad' ? '#F6D3D6' : C.card, border: `2px solid ${m === 'ok' ? C.teal : m === 'bad' ? C.rose : C.line}`, opacity: m === 'ok' ? seg(f, L(3) + 80, L(3) + 100) * 0 + 1 : 1 }}>
+              {t}{m === 'bad' ? <b style={{ color: C.rose }}>　我當時選這個 ✗</b> : null}{m === 'ok' ? <b style={{ color: C.teal, opacity: seg(f, L(3) + 90, L(3) + 110) }}>　正解 ✓</b> : null}
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 30, marginTop: 20, color: C.ink, ...rise(f, L(3) + 100, 24, 8) }}>0°C 不是「沒有溫度」，沒有真正零點，所以是區間尺度。</div>
+      </Card>
+      {/* AI 對話：示意重現 */}
+      <div style={{ position: 'absolute', left: 96, top: 190, width: 1130, opacity: chatIn * chatOut }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14 }}>
+          <Pill bg={C.card} color={C.ink} style={{ fontSize: 24, border: `1.5px solid ${C.line}` }}>ChatGPT</Pill>
+          <Pill bg={C.roseSoft} color={C.rose} style={{ fontSize: 24 }}>示意重現（教學示範題，非原始紀錄）</Pill>
+        </div>
+        <div style={{ display: 'grid', gap: 14 }}>
+          <Bubble who="me" f={f} at={L(4)} text="請把衡量尺度考點換成另一個情境，一次一題。等我說完答案與理由再回饋。" />
+          <Bubble who="ai" f={f} at={L(4) + 70} text="情境：保固服務。『保固剩餘天數為 0』屬於哪一種衡量尺度？請先說出答案和理由。" />
+          <Bubble who="me" f={f} at={L(5)} text="比率尺度，因為 0 天代表沒有剩餘天數，是真正的零點。" />
+          <Bubble who="ai" f={f} at={L(5) + 90} text="判斷正確。下一題：先不給選項，請說明這個尺度怎麼判斷『真正零點』。" />
+        </div>
       </div>
-      <Key text="從記住答案，到理解觀念，再到跨情境應用" at={L(7) + 20} style={{ bottom: 176, left: 700, textAlign: 'right', fontSize: 34 }} />
+      {/* 右側步驟追蹤 */}
+      <div style={{ position: 'absolute', right: 96, top: 236, width: 430, display: 'grid', gap: 18, opacity: seg(f, L(3), L(3) + 24) }}>
+        {steps.map(([t], i) => (
+          <div key={t} style={{ padding: '20px 28px', borderRadius: 22, fontSize: 38, fontWeight: 700, background: i === cur ? C.ink : C.card, color: i === cur ? '#FFF9EC' : C.sub, border: `2px solid ${i === cur ? C.ink : C.line}`, transform: `scale(${i === cur ? 1.03 : 1})` }}>{i + 1}　{t}</div>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', left: 96, right: 96, top: 790, textAlign: 'center', fontSize: 44, fontWeight: 700, color: C.goldDeep, ...rise(f, L(7), 28) }}>
+        <span style={{ borderBottom: `5px solid ${C.goldSoft}` }}>理由說不清楚的地方，就是下一個要補的觀念</span>
+      </div>
     </Shell>
   );
 };
