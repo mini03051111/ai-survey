@@ -43,13 +43,13 @@ export const Shell: React.FC<{ no: string; title: string; sub?: string; k: numbe
   const fade = Math.min(seg(f, 0, 14, E.inOut), 1 - seg(f, total - 12, total, E.inOut));
   return (
     <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(1200px 700px at 78% 8%, #F6E9C8 0%, ${C.bg} 60%)`, fontFamily: FONT, color: C.ink, opacity: fade }}>
-      <div style={{ position: 'absolute', left: 96, top: 62, display: 'flex', alignItems: 'baseline', gap: 22, ...rise(f, 4, 24, 14) }}>
+      <div style={{ position: 'absolute', zIndex: 6, left: 96, top: 62, display: 'flex', alignItems: 'baseline', gap: 22, ...rise(f, 4, 24, 14) }}>
         <div style={{ fontSize: 34, color: C.gold, fontWeight: 700, letterSpacing: 2 }}>{no}</div>
         <div style={{ fontSize: 50, fontWeight: 700 }}>{title}</div>
         {sub && <div style={{ fontSize: 26, color: C.sub, marginLeft: 8 }}>{sub}</div>}
       </div>
-      <div style={{ position: 'absolute', left: 96, top: 138, width: 160, height: 4, background: C.gold, opacity: 0.85, transform: `scaleX(${seg(f, 6, 40)})`, transformOrigin: 'left' }} />
-      <div style={{ position: 'absolute', right: 80, top: 66, fontSize: 22, color: C.sub, letterSpacing: 1 }}>Mini AI Learning Series ｜ EP.01</div>
+      <div style={{ position: 'absolute', zIndex: 6, left: 96, top: 138, width: 160, height: 4, background: C.gold, opacity: 0.85, transform: `scaleX(${seg(f, 6, 40)})`, transformOrigin: 'left' }} />
+      <div style={{ position: 'absolute', zIndex: 6, right: 80, top: 66, fontSize: 22, color: C.sub, letterSpacing: 1 }}>Mini AI Learning Series ｜ EP.01</div>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.03 * (f / total)}) translateX(${-14 * (f / total)}px)`, transformOrigin: '50% 45%' }}>{children}</div>
       <Caption k={k} />
     </div>
@@ -134,6 +134,28 @@ export const Persona: React.FC<{ src: string; from: number; to?: number; right?:
     <div style={{ position: 'absolute', right, top, width: w, height: h, opacity: o, transform: `translateY(${(1 - k) * 50}px) scale(${lerp(k, 0.96, 1)})`, borderRadius: 36, overflow: 'hidden', border: `2px solid ${C.line}`, background: 'linear-gradient(180deg, #F8EFD3 0%, #EFDFB6 100%)', boxShadow: '0 22px 50px rgba(142,106,42,.24)' }}>
       <div style={{ position: 'absolute', left: '50%', top: '38%', width: w * 1.1, height: w * 1.1, marginLeft: -w * 0.55, marginTop: -w * 0.55, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,251,238,.95) 0%, rgba(255,251,238,0) 68%)' }} />
       <img src={staticFile(`img/${src}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: POSE_POS[src] || 'center top', transform: flip ? 'scaleX(-1)' : undefined }} />
+    </div>
+  );
+};
+
+/** 人物臉部圓形頭像（粉紅西裝人物，完整露出臉） */
+export const faceImg = (D: number) => { const W = D / 0.36; return { width: W, height: W * 1.5, left: D / 2 - 0.48 * W, top: D / 2 - 0.215 * W }; };
+export const FaceCircle: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => {
+  const p = faceImg(size);
+  return (
+    <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', position: 'relative', flex: 'none', border: `5px solid ${C.goldSoft}`, background: 'linear-gradient(180deg,#F8EFD3,#EFDFB6)', boxShadow: '0 14px 34px rgba(142,106,42,.25)', ...style }}>
+      <img src={staticFile('img/cheer.png')} style={{ position: 'absolute', ...p, maxWidth: 'none' }} />
+    </div>
+  );
+};
+/** Notion 截圖卡：圓角、邊框、陰影，可微旋轉 */
+export const NotionShot: React.FC<{ src: string; from: number; to?: number; right?: number; top?: number; w?: number; rot?: number; pos?: string; h?: number }> = ({ src, from, to = 99999, right = 96, top = 200, w = 560, rot = 0, pos = 'top', h }) => {
+  const f = useCurrentFrame();
+  const o = Math.min(seg(f, from, from + 24), 1 - seg(f, to - 18, to));
+  const k = seg(f, from, from + 34, E.back);
+  return (
+    <div style={{ position: 'absolute', right, top, width: w, height: h, opacity: o, transform: `translateY(${(1 - k) * 50}px) rotate(${rot}deg)`, borderRadius: 20, overflow: 'hidden', border: `2px solid ${C.line}`, background: '#fff', boxShadow: '0 22px 50px rgba(142,106,42,.28)' }}>
+      <img src={staticFile(`img/${src}.png`)} style={{ display: 'block', width: '100%', height: h ? '100%' : 'auto', objectFit: 'cover', objectPosition: pos }} />
     </div>
   );
 };

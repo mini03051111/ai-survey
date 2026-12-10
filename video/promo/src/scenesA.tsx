@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame, interpolate } from 'remotion';
-import { Arrow, Intro, Persona, C, Card, E, Key, LS, N, Pill, SceneAudio, Sfx, Shell, lerp, rise, seg, sceneFrames } from './kit';
+import { Arrow, FaceCircle, Intro, NotionShot, Persona, C, Card, E, Key, LS, N, Pill, SceneAudio, Sfx, Shell, lerp, rise, seg, sceneFrames } from './kit';
 
 const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg(f, a, b, E.out));
 
@@ -8,14 +8,13 @@ const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg
 export const Scene1: React.FC = () => {
   const f = useCurrentFrame();
   const zoom = lerp(f / sceneFrames(1), 1.03, 1.13);
-  const l0 = LS(1, 0), l1 = LS(1, 1), l2 = LS(1, 2), l3 = LS(1, 3);
+  const l0 = LS(1, 2), l1 = LS(1, 3), l2 = LS(1, 3), l3 = LS(1, 4);
   return (
     <Shell k={1} no="01" title="沒有歷屆考題，怎麼準備？">
       <SceneAudio k={1} />
       <Sfx src="impact-cine-big.mp3" at={l0 + 8} vol={0.2} />
-      <Persona src="cheer" from={10} to={l1 - 6} />
-      <Persona src="think" from={l1 - 6} to={l3 - 6} />
-      <Persona src="cheer" from={l3 - 6} />
+      <Persona src="think" from={10} to={LS(1, 2) - 6} />
+      <Persona src="cheer" from={LS(1, 2) - 6} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 800 }}>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.25, ...rise(f, 14, 30) }}>如何有系統地<br />準備一張證照？</div>
         <div style={{ marginTop: 26, ...rise(f, l2, 26) }}>
@@ -42,16 +41,13 @@ export const Scene1: React.FC = () => {
 /* ---------- Scene 2 背景 ---------- */
 export const Scene2: React.FC = () => {
   const f = useCurrentFrame();
-  const s = 260 / 340;
   const tags = [['大學', '運輸管理'], ['研究所', '企業管理'], ['工作', '專案・訂單・客服管理'], ['現在', '保固成本分析']];
   return (
     <Shell k={2} no="02" title="我的背景與考照成果">
       <SceneAudio k={2} />
       <div style={{ position: 'absolute', left: 96, top: 200, width: 640 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 28, ...rise(f, LS(2, 0), 26) }}>
-          <div style={{ width: 260, height: 260, borderRadius: '50%', overflow: 'hidden', border: `5px solid ${C.goldSoft}`, position: 'relative', flex: 'none', boxShadow: '0 14px 34px rgba(142,106,42,.25)' }}>
-            <Img src={staticFile('img/cover.png')} style={{ position: 'absolute', width: 919 * s, height: 555 * s, left: -560 * s, top: -20 * s }} />
-          </div>
+          <FaceCircle size={260} />
           <div><div style={{ fontSize: 72, fontWeight: 700 }}>Mini</div><div style={{ fontSize: 28, color: C.sub, marginTop: 6 }}>用 AI 管理自己的學習專案</div></div>
         </div>
         <div style={{ marginTop: 36, display: 'grid', gap: 16 }}>
@@ -90,7 +86,9 @@ export const Scene3: React.FC = () => {
   return (
     <Shell k={3} no="03" title="善用資源與共學精神">
       <SceneAudio k={3} />
-      <Persona src="read" from={10} />
+      <NotionShot src="notion_ml" from={10} right={110} top={250} w={500} rot={4} />
+      <NotionShot src="notion_bi" from={26} right={170} top={330} w={500} rot={-3} />
+      <div style={{ position: 'absolute', right: 96, top: 815, whiteSpace: 'nowrap', textAlign: 'right', fontSize: 26, color: C.sub, ...rise(f, 50, 24, 8) }}>我的 Notion 知識庫：官方指引摘要＋章節筆記</div>
       <div style={{ position: 'absolute', left: 96, right: 620, top: 200, display: 'flex', gap: 28 }}>
         {cards.map((c) => {
           const k = seg(f, c.at, c.at + 30, E.back);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { C, Card, Persona, E, LS, Pill, SceneAudio, Sfx, Shell, clauses, lerp, rise, seg } from './kit';
+import { C, Card, Persona, faceImg, E, LS, Pill, SceneAudio, Sfx, Shell, clauses, lerp, rise, seg } from './kit';
 
 const RX = 340, RY = 185;
 const pt = (t: number) => ({ x: RX * Math.sin(t), y: -RY * Math.cos(t) });
@@ -37,8 +37,10 @@ export const Scene9: React.FC = () => {
   const cx = 960 - move * 430, cy = 510;
   const gs = scale * lerp(move, 1, 0.8);
 
-  const sz = 200 * gs;
+  const sz = 210 * gs;
   const big = { l: 1010, t: 200, w: 800, h: 580 }, small = { l: cx - sz / 2, t: cy - sz / 2, w: sz, h: sz };
+  const fi = faceImg(sz);
+  const img = { width: lerp(sh, 800, fi.width), left: lerp(sh, 0, fi.left), top: lerp(sh, 0, fi.top) };
   const av = { left: lerp(sh, big.l, small.l), top: lerp(sh, big.t, small.t), width: lerp(sh, big.w, small.w), height: lerp(sh, big.h, small.h), borderRadius: lerp(sh, 34, 100) };
 
   return (
@@ -85,8 +87,8 @@ export const Scene9: React.FC = () => {
         </div>
       </div>
       {/* 主體：人物（由大卡縮入循環中心） */}
-      <div style={{ position: 'absolute', ...av, overflow: 'hidden', boxShadow: '0 20px 50px rgba(142,106,42,.3)', border: `${lerp(sh, 3, 6)}px solid ${C.goldSoft}`, zIndex: 3, opacity: 1 - end }}>
-        <Img src={staticFile('img/presenter.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 35%', transform: `scale(${lerp(sh, 1.04, 2.5)})`, transformOrigin: '33% 28%' }} />
+      <div style={{ position: 'absolute', ...av, overflow: 'hidden', background: 'linear-gradient(180deg,#F8EFD3,#EFDFB6)', boxShadow: '0 20px 50px rgba(142,106,42,.3)', border: `${lerp(sh, 3, 6)}px solid ${C.goldSoft}`, zIndex: 3, opacity: 1 - end }}>
+        <img src={staticFile('img/cheer.png')} style={{ position: 'absolute', maxWidth: 'none', width: img.width, left: img.left, top: img.top }} />
       </div>
       {/* Prompt Toolkit */}
       <div style={{ position: 'absolute', left: 1100, top: 190, width: 720, ...rise(f, L(3) + 24, 34), opacity: seg(f, L(3) + 24, L(3) + 50) * (1 - end) }}>

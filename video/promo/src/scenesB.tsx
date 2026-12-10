@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { Arrow, Intro, Persona, C, Card, E, FONT, Key, LS, LE, N, Pill, SceneAudio, Sfx, Shell, clamp01, lerp, rand, rise, seg, sceneFrames, clauses } from './kit';
+import { Arrow, Intro, NotionShot, Persona, C, Card, E, FONT, Key, LS, LE, N, Pill, SceneAudio, Sfx, Shell, clamp01, lerp, rand, rise, seg, sceneFrames, clauses } from './kit';
 
 const num = (f: number, a: number, b: number, to: number) => Math.round(to * seg(f, a, b, E.out));
 
@@ -16,7 +16,7 @@ export const Scene6: React.FC = () => {
     <Shell k={6} no="06" title="考前 30 分鐘，做減法" sub="考前複習助理">
       <SceneAudio k={6} />
       <Intro sub="第三個學習角色" title="考前複習助理　做減法" until={LS(6, 1)} />
-      <Persona src="read" from={10} to={LS(6, 1)} flip />
+      <NotionShot src="notion_sprint" from={10} to={LS(6, 1)} right={110} top={300} w={600} rot={-2} />
       <div style={{ position: 'absolute', left: 96, top: 190, display: 'flex', gap: 24, alignItems: 'center', ...rise(f, LS(6, 1), 26) }}>
         <Pill bg={C.ink} color="#FFF9EC" style={{ fontSize: 30 }}>{num(f, LS(6, 1), LS(6, 1) + 36, 37)} 頁完整複習資料</Pill>
         <Pill bg={C.goldSoft} style={{ fontSize: 30 }}>{num(f, LS(6, 1) + 8, LS(6, 1) + 50, 233)} 個知識點</Pill>
@@ -76,7 +76,7 @@ export const Scene7: React.FC = () => {
     <Shell k={7} no="07" title="BI 與 OI：看目的，不只看工具" sub="知識分享">
       <SceneAudio k={7} />
       <Intro sub="值得特別掌握的考試觀念" title="BI　與　OI" until={LS(7, 1)} />
-      <Persona src="think" from={10} to={LS(7, 1)} />
+      <NotionShot src="notion_bi" from={10} to={LS(7, 1)} right={110} top={300} w={600} rot={2} />
       {col(96, LS(7, 1), 'BI', 'Business Intelligence', '商業智慧', '分析與決策', ['每月維修成本', '產品報修率', '年度保固費用'], C.blue, C.ink)}
       {col(1104, LS(7, 3), 'OI', 'Operational Intelligence', '營運智慧', '監控與行動', ['持續監控維修工單', '異常即時警示', '協助啟動處理流程'], C.tealSoft, C.teal)}
       <div style={{ position: 'absolute', left: 836, top: 380, width: 260, textAlign: 'center', opacity: br }}>
