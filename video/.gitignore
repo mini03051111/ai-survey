@@ -5,3 +5,7 @@ tts/__pycache__/
 promo/out/*.mp4
 promo/out/qa/
 promo/public/audio/*.wav
+promo_v9/node_modules
+promo_v9/out/*.mp4
+promo_v9/out/qa/
+promo_v9/public/audio/*.wav
