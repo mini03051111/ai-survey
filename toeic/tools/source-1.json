@@ -1,0 +1,161 @@
+[
+{"n":1,"theme":"會議與行程",
+"p2":[
+{"q":"Who's going to present the budget figures on Thursday?","o":["Hasn't Marcus already volunteered?","In the main conference room.","They figured it out last week."],"x":"問「誰」報告預算，正解用反問間接回答：「Marcus 不是已經自願了嗎？」。答地點的是 Where 題；figured 與 figures 發音相近，是陷阱。"},
+{"q":"The projector in Room 4 still isn't working, is it?","o":["The technician is up there now.","I've been working since eight.","A four-year project."],"x":"附加問句確認投影機是否還沒修好，正解「技術人員現在在上面」暗示正在處理。working、project 都是重複或相似音陷阱。"}],
+"talk":{"kind":"對話","title":"Rescheduling a client visit","lines":[
+["W","Daniel, I just got off the phone with Harlow Textiles. Their flight was canceled, so they can't make it to our factory until Wednesday afternoon."],
+["M","Wednesday? That's when the safety inspectors are coming. We can't have visitors on the production floor during an inspection."],
+["W","I know. I was thinking we could begin with the product demonstration in the showroom and save the factory tour for Thursday morning."],
+["M","That could work, but they'd need to stay an extra night. Have they booked a hotel yet?"],
+["W","They have, just for the one night. I'll call the hotel and see whether the reservation can be extended. Could you let the showroom staff know?"]],
+"qs":[
+{"q":"Why has the visit been delayed?","o":["A flight was canceled.","An inspection failed.","A showroom is being renovated.","A production line broke down."],"x":"女子開頭就說 Their flight was canceled。inspection 雖有提到，但只是當天撞期，不是延期的原因。"},
+{"q":"What problem does the man mention?","o":["Visitors cannot enter a work area at a certain time.","A product demonstration is not ready.","Some inspectors have changed their schedule.","A hotel is fully booked."],"x":"男子說稽查期間訪客不能進生產區（production floor），選項改寫成 a work area。"},
+{"q":"What will the woman most likely do next?","o":["Contact a hotel","Lead a factory tour","Speak to showroom staff","Rebook a flight"],"x":"女子說 I'll call the hotel。通知展示間人員是她請男子做的事，注意區分是誰要做。"}]},
+"p5":[
+{"q":"Ms. Okafor asked that all expense reports ------- by noon on Friday.","o":["be submitted","are submitted","submitted","will submit"],"x":"ask that + 主詞 + 原形動詞（假設語氣，省略 should）。報告是被繳交，所以用被動 be submitted。"},
+{"q":"The new scheduling software has proved ------- easier to use than the previous version.","o":["considerably","considerable","considering","consideration"],"x":"修飾比較級 easier 要用副詞 considerably（相當地）。"},
+{"q":"------- the keynote speaker's late arrival, the conference concluded on schedule.","o":["Despite","Although","Because of","Even so"],"x":"後面是名詞片語，語意為轉折，所以用介系詞 Despite。Although 要接子句；Because of 語意不合；Even so 是副詞。"}],
+"read":{"kind":"電子郵件","texts":["To: All department heads\nFrom: Priya Nair, Facilities\nSubject: Conference room bookings\n\nBeginning on March 3, the shared calendar will no longer be used to reserve conference rooms. Instead, all bookings must be made through the RoomEase app, which displays real-time availability and automatically releases any room left unoccupied for fifteen minutes past the start of its reservation.\n\nRecurring meetings already on the shared calendar will be transferred by my team, so there is no need to re-enter them. However, please check that the details are accurate once the transfer is complete. Rooms that seat more than twenty will continue to require my approval, and requests should be sent to me directly at least two business days in advance."],
+"qs":[
+{"q":"What is indicated about rooms reserved through RoomEase?","o":["They may become available again if no one arrives on time.","They can be booked for a maximum of fifteen minutes.","They must seat more than twenty people.","They cannot be used for recurring meetings."],"x":"automatically releases any room left unoccupied for fifteen minutes：開始 15 分鐘沒人使用就會自動釋出。fifteen minutes 不是預約上限。"},
+{"q":"What are department heads asked to do?","o":["Verify transferred information","Re-enter weekly meetings","Install a shared calendar","Approve requests for large rooms"],"x":"please check that the details are accurate = Verify transferred information。大會議室是由 Nair 核准，不是部門主管。"}]},
+"vocab":[["unoccupied","無人使用的","an unoccupied room"],["recurring","定期重複的","a recurring meeting"],["in advance","事先","two days in advance"],["conclude","結束；下結論","conclude on schedule"]]},
+
+{"n":2,"theme":"採購與供應商",
+"p2":[
+{"q":"Why did we switch to a different paper supplier?","o":["Have you seen their prices?","Yes, a different color.","The supply closet is down the hall."],"x":"問換供應商的原因，正解反問「你看過他們的價格嗎？」暗示價格是關鍵。supply 與 supplier 是相似音陷阱；Why 問句也不能用 Yes 回答。"},
+{"q":"Would you rather have the samples shipped or pick them up yourself?","o":["I'll be in your area tomorrow.","A sample size of fifty.","No, the ship left yesterday."],"x":"選擇問句，正解「我明天會到你那一帶」等於說會自己去拿。ship 和 sample 都是重複字陷阱。"}],
+"talk":{"kind":"獨白","title":"A voicemail about an order","lines":[
+["W","Hello, this message is for Mr. Tanaka. This is Elise Warren calling from Brightline Office Furniture about the thirty desk chairs you ordered on Monday. Unfortunately, the gray fabric you selected is out of stock, and the manufacturer doesn't expect more for at least six weeks. Now, I remember you saying that your new branch opens at the end of this month. We do have the same chair in navy blue, and those could be delivered this Friday. If you're willing to accept the navy, I can take ten percent off the total. I've just e-mailed you some photographs so you can see the color. Please call me back by tomorrow at noon, since I can only hold the chairs until then."]],
+"qs":[
+{"q":"What problem does the speaker mention?","o":["A material is unavailable.","A delivery was sent to the wrong branch.","A manufacturer has raised its prices.","A chair was damaged."],"x":"gray fabric is out of stock：布料缺貨，改寫成 A material is unavailable。"},
+{"q":"Why does the speaker say, \"your new branch opens at the end of this month\"?","o":["To suggest that waiting would not be practical","To congratulate the listener on an expansion","To confirm the date of an event","To explain a delivery charge"],"x":"補貨要六週，分店月底就開幕，言下之意是等不及，所以接著推薦有現貨的深藍色。"},
+{"q":"What did the speaker recently send?","o":["Some pictures","A revised invoice","A fabric sample","A discount code"],"x":"I've just e-mailed you some photographs。折扣是口頭提出的，沒有寄代碼。"}]},
+"p5":[
+{"q":"The contract may be terminated by either party, ------- thirty days' written notice is given.","o":["provided that","in case of","regardless of","as though"],"x":"provided that = 只要、以……為條件，後接子句。in case of、regardless of 後接名詞。"},
+{"q":"Vendors ------- invoices contain errors will be asked to resubmit them.","o":["whose","who","which","their"],"x":"invoices 是 vendors 的，需要所有格關係代名詞 whose。"},
+{"q":"Corlin Industries has earned a reputation for delivering high-quality components at ------- prices.","o":["competitive","competing","competed","competitively"],"x":"competitive prices 是固定搭配，指有競爭力（實惠）的價格。competing 是「互相競爭的」。"}],
+"read":{"kind":"公告","texts":["NOTICE TO SUPPLIERS\n\nAs part of its effort to shorten payment times, Delmore Foods is moving to a fully electronic invoicing system. Effective July 1, paper invoices and invoices sent as e-mail attachments will not be processed.\n\nTo register, suppliers should visit the Delmore Vendor Portal and enter the six-digit vendor number printed at the top of any recent purchase order. Those who complete registration before June 15 will be paid within 15 days of invoice approval. For all others, the standard 30-day term will remain in effect for the rest of the year.\n\nSuppliers who fulfill fewer than five orders annually are exempt and may continue using their current method."],
+"qs":[
+{"q":"What benefit is offered to suppliers who register early?","o":["Faster payment","A higher order volume","A waived registration fee","Exemption from invoicing"],"x":"6 月 15 日前註冊者 15 天內付款，其他人維持 30 天，所以好處是付款較快。"},
+{"q":"The word \"fulfill\" in paragraph 3 is closest in meaning to","o":["complete","satisfy","promise","request"],"x":"fulfill an order = 完成訂單（出貨）。satisfy 是 fulfill 的另一個意思（滿足需求），放在這裡不合。"}]},
+"vocab":[["terminate","終止","terminate a contract"],["exempt","被豁免的","be exempt from the fee"],["effective","自……起生效","effective July 1"],["out of stock","缺貨","temporarily out of stock"]]},
+
+{"n":3,"theme":"人事與招募",
+"p2":[
+{"q":"When will the new hires finish their orientation?","o":["It was extended through Friday.","On the higher shelf.","About twelve of them."],"x":"問何時結束，正解「延長到星期五」。higher 與 hires 音近；About twelve 是答人數。"},
+{"q":"Shouldn't we interview the other candidates before making an offer?","o":["The position has to be filled by Monday.","It was a very good offer.","Yes, I read the interview."],"x":"建議先面試其他人，正解「職缺星期一前必須補上」暗示沒有時間。其他選項只是重複 offer、interview。"}],
+"talk":{"kind":"對話","title":"A job candidate's schedule","lines":[
+["M","Hi, Renata. Have you had a chance to look over the applications for the regional sales manager position?"],
+["W","I have. Most of them are fairly ordinary, but Samuel Ortiz stands out. He's managed teams in three countries, and he speaks Portuguese."],
+["M","That's exactly what we need for the Brazil expansion. The only thing is, he's asking for a start date in September."],
+["W","Well, the São Paulo office won't open until October. That would still give us a month to train him."],
+["M","Good point. Then let's bring him in for a second interview. I'd like Ms. Lindqvist to meet him as well, since he'd be reporting to her."],
+["W","She's traveling this week, but I can check her calendar for next week."]],
+"qs":[
+{"q":"What does the woman say about Samuel Ortiz?","o":["He has international experience.","He used to work in São Paulo.","He has requested a higher salary.","He currently reports to Ms. Lindqvist."],"x":"He's managed teams in three countries 改寫成 international experience。向 Lindqvist 報告是錄取後的事。"},
+{"q":"What is the man initially concerned about?","o":["A candidate's availability","A candidate's language skills","A delay in opening an office","A shortage of applications"],"x":"The only thing is, he's asking for a start date in September：擔心的是到職時間。"},
+{"q":"What does the woman offer to do?","o":["Check a colleague's schedule","Conduct a training session","Travel to Brazil","Revise a job description"],"x":"I can check her calendar for next week，calendar 改寫成 schedule。"}]},
+"p5":[
+{"q":"Applicants are advised to keep a copy of the form for ------- own records.","o":["their","them","themselves","theirs"],"x":"own 前面用所有格 their。"},
+{"q":"Not until the final interview ------- the salary range for the position.","o":["did the company disclose","the company disclosed","the company did disclose","disclosed the company"],"x":"Not until 置於句首，主要子句要倒裝：助動詞 did + 主詞 + 原形動詞。"},
+{"q":"Mr. Reyes was promoted to director in ------- of his outstanding contributions to the firm.","o":["recognition","acquaintance","attention","reputation"],"x":"in recognition of = 為表彰……，固定片語。"}],
+"read":{"kind":"段落填空","texts":["To: All staff\nSubject: Employee referral program\n\nWe are pleased to announce that our employee referral program will be expanded this spring. Previously, only full-time staff were eligible for a referral bonus. Under the new policy, part-time employees will ---(1)--- qualify.\n\nTo refer someone, complete the short form on the staff intranet and attach the candidate's résumé. ---(2)--- If the person you refer is hired and remains with the company for ninety days, the bonus will be included in your next paycheck."],
+"qs":[
+{"q":"空格 (1) 應填入","o":["also","instead","rarely","otherwise"],"x":"以前只有全職，新政策下兼職「也」符合資格，所以填 also。"},
+{"q":"空格 (2) 應填入哪一句？","o":["You will receive a confirmation e-mail within one business day.","Paychecks are issued on the last Friday of each month.","The program was discontinued because of low participation.","Part-time employees work up to twenty hours per week."],"x":"前一句是提交表單，接著說明會收到確認信最連貫。計畫是擴大而不是停辦，發薪日與工時都和上下文無關。"}]},
+"vocab":[["stand out","突出","stand out from the others"],["eligible","符合資格的","eligible for a bonus"],["disclose","公開；透露","disclose the salary range"],["referral","推薦；轉介","an employee referral program"]]},
+
+{"n":4,"theme":"出差與交通",
+"p2":[
+{"q":"How are we getting to the convention center from the hotel?","o":["I thought you'd arranged a shuttle.","It was a productive convention.","Two nights, including breakfast."],"x":"問交通方式，正解「我以為你安排了接駁車」。Two nights 是答住宿天數。"},
+{"q":"Do you know whether the train to Bristol has been delayed?","o":["The board says it's on time.","He trained in Bristol.","I'll have it weighed."],"x":"間接問句，正解「看板顯示準時」。trained 是相似音；weighed 與 delayed 韻尾相近。"}],
+"talk":{"kind":"獨白","title":"An airport announcement","lines":[
+["M","Attention, passengers on Northstar Airlines Flight 482 to Vancouver. Because of heavy fog, our incoming aircraft was diverted and has only just landed. We now expect to begin boarding at four fifteen, from Gate 22 rather than Gate 17. Gate 22 is in the east concourse, about ten minutes from here on foot, so please start making your way there now. If you have a connecting flight in Vancouver, there's no need to line up at the counter. Our system is rebooking affected passengers automatically, and your new itinerary will appear in the Northstar mobile app. As an apology for the inconvenience, we're offering meal vouchers, which you can collect from the agents at Gate 22."]],
+"qs":[
+{"q":"What caused the delay?","o":["Poor weather conditions","A mechanical problem","A crew scheduling error","Congestion at a gate"],"x":"heavy fog（濃霧）改寫成 Poor weather conditions。"},
+{"q":"What are listeners asked to do immediately?","o":["Go to another gate","Line up at a counter","Collect their luggage","Show their boarding passes"],"x":"please start making your way there now：立刻前往 22 號登機門。排隊則是「不需要」。"},
+{"q":"According to the speaker, how can passengers with connections get updated information?","o":["By using an app","By calling an airline","By speaking to a gate agent","By checking a display board"],"x":"new itinerary will appear in the Northstar mobile app。登機門人員發的是餐券。"}]},
+"p5":[
+{"q":"Employees will be reimbursed for travel expenses ------- original receipts are provided.","o":["as long as","so that","in order to","whereas"],"x":"as long as = 只要。so that 表目的，in order to 接原形動詞，whereas 表對比。"},
+{"q":"By the time Ms. Hale landed in Oslo, her colleagues ------- the negotiations.","o":["had completed","have completed","will complete","are completing"],"x":"By the time + 過去式，主要子句用過去完成式。"},
+{"q":"The hotel is ------- located within walking distance of the financial district.","o":["conveniently","convenient","convenience","conveniences"],"x":"修飾過去分詞 located 用副詞；conveniently located 是常見搭配。"}],
+"read":{"kind":"公司規定","texts":["Travel Policy Update\n\nEmployees traveling on company business should book flights and hotels through Voyant, our corporate travel partner. Bookings made elsewhere will be reimbursed only if Voyant was unable to offer a suitable option, and a screenshot of the search results must accompany the claim.\n\nEconomy class is standard for flights under seven hours. For longer flights, premium economy may be booked without special permission; business class requires written approval from a vice president.\n\nThe daily meal allowance has been raised from $55 to $70. Receipts are no longer necessary for individual meals under $25. All claims must be filed within 21 days of the traveler's return."],
+"qs":[
+{"q":"When must an employee provide a screenshot?","o":["When a booking was not made through Voyant","When a flight is longer than seven hours","When a meal costs more than $25","When a claim is filed after 21 days"],"x":"在 Voyant 以外訂位的報銷必須附搜尋結果截圖。25 美元以上的餐點需要的是收據。"},
+{"q":"What is NOT true about the updated policy?","o":["Premium economy always requires a manager's approval.","The allowance for meals has increased.","Some meal receipts are not needed.","There is a deadline for filing claims."],"x":"七小時以上航班可直接訂豪華經濟艙，不需特別許可，所以「一律需要核准」是錯的。"}]},
+"vocab":[["divert","使改道","divert a flight"],["itinerary","行程表","a revised itinerary"],["reimburse","報銷；償還","be reimbursed for expenses"],["accompany","隨附；陪同","must accompany the claim"]]},
+
+{"n":5,"theme":"客戶服務",
+"p2":[
+{"q":"Can I return this jacket without the receipt?","o":["Did you pay by credit card?","Yes, I'll return on Tuesday.","It comes with a matching scarf."],"x":"店員反問「您是刷卡付款嗎？」，因為可用刷卡紀錄查詢。return on Tuesday 的 return 是「回來」，意思不同。"},
+{"q":"Haven't the customer surveys been analyzed yet?","o":["We're still waiting for the last batch.","A survey of the property.","She's a loyal customer."],"x":"正解「還在等最後一批」等於還沒分析完。survey of the property 是土地測量，一字多義陷阱。"}],
+"talk":{"kind":"對話","title":"A billing problem","lines":[
+["W","Thanks for calling Meridian Internet. This is Joanne. How can I help you?"],
+["M","Hi. I moved to a new apartment last month, and I've just received two bills, one for each address. I called to cancel service at my old place three weeks ago."],
+["W","I'm sorry about that. Let me pull up your account. Hmm, I do see your call in our records, but it seems the cancellation was never actually processed."],
+["M","So I won't have to pay for the old address?"],
+["W","That's right. I'll remove that charge now, and I'll also apply a twenty-dollar credit to your next bill for the trouble. Is there anything else?"],
+["M","Actually, yes. The connection is slow in my home office. It's at the far end of the apartment."],
+["W","That sounds like a signal issue. I'd suggest moving your router to a more central spot before you pay for any extra equipment."]],
+"qs":[
+{"q":"Why is the man calling?","o":["He was charged for a service he canceled.","He wants to transfer service to a new address.","He did not receive a monthly bill.","He would like to upgrade his plan."],"x":"他三週前已取消舊址的服務，卻仍收到帳單。搬家已經完成，不是要移機。"},
+{"q":"What does the woman say she will do for the man?","o":["Reduce his next bill","Send a technician","Replace some equipment","Extend a contract"],"x":"apply a twenty-dollar credit to your next bill = 下期帳單折抵 20 元。"},
+{"q":"What does the woman recommend?","o":["Relocating a device","Purchasing a second router","Changing a password","Working in another location"],"x":"moving your router to a more central spot 改寫成 Relocating a device。她明確建議先別花錢買設備。"}]},
+"p5":[
+{"q":"Customer service representatives must respond to all inquiries in a ------- manner.","o":["timely","time","timing","timer"],"x":"timely 雖以 -ly 結尾，但是形容詞，in a timely manner = 及時地。"},
+{"q":"------- who purchased the recalled heater is entitled to a full refund.","o":["Anyone","Those","Whoever","They"],"x":"後面有 who 且動詞 is 是單數，所以用 Anyone。Those who 要配複數動詞；Whoever 本身已含關係詞，不能再接 who。"},
+{"q":"The help desk was so ------- with calls that additional staff had to be brought in.","o":["overwhelmed","overlooked","overcome","overdue"],"x":"be overwhelmed with calls = 電話多到應接不暇。so…that 表示結果。"}],
+"read":{"kind":"雙篇閱讀：評論與回覆","texts":["Review: Castell Espresso Machine\nPosted by G. Lemaire\n\nI bought this machine in January, mainly because of its compact size. The coffee is excellent, and it heats up in under a minute. Unfortunately, the water tank began leaking in its fourth month. I would have given five stars otherwise. I contacted the store where I bought it, but they told me their return period is only 30 days.","Reply from Castell Customer Care\n\nDear G. Lemaire,\n\nThank you for your feedback. We have traced this issue to a faulty seal used in machines manufactured last November. All Castell machines carry a two-year manufacturer's warranty, which is separate from any store's return policy. Please send your serial number to care@castell.example, and we will ship a replacement tank at no charge. You do not need to return the original part."],
+"qs":[
+{"q":"What does G. Lemaire indicate about the machine?","o":["It takes up little space.","It was a gift.","It is slow to heat up.","It was purchased directly from Castell."],"x":"compact size = It takes up little space。它一分鐘內就熱好，而且是在商店購買的。"},
+{"q":"What can be concluded about G. Lemaire's machine?","o":["It was probably made in November.","It is no longer under warranty.","It must be returned to the store.","It was repaired in January."],"x":"綜合兩篇：水箱漏水的原因是去年 11 月製造的機器密封圈有瑕疵，所以這台很可能是 11 月生產。保固兩年，仍在期限內。"}]},
+"vocab":[["faulty","有瑕疵的","a faulty seal"],["be entitled to","有權獲得","be entitled to a refund"],["warranty","保固","under warranty"],["in a timely manner","及時地","respond in a timely manner"]]},
+
+{"n":6,"theme":"行銷與產品上市",
+"p2":[
+{"q":"What did the client think of the new logo?","o":["They've asked for another version.","I think they're in the lobby.","At the bottom of each page."],"x":"問客戶看法，正解「他們要求再出一版」暗示不滿意。lobby 與 logo 音近。"},
+{"q":"Let's postpone the product launch until the packaging is ready.","o":["The ads are already running.","I'll have the soup for lunch.","It's a small package."],"x":"對延後上市的提議，正解「廣告已經開始播了」暗示不能延。lunch 與 launch 音近。"}],
+"talk":{"kind":"獨白","title":"Marketing team meeting","lines":[
+["W","Good morning, everyone. Let's start with the results of our spring campaign for the Solara water bottle. Online sales rose by eighteen percent, which is good. But here's what surprised me: nearly half of those buyers were over fifty, and we'd aimed the entire campaign at college students. It turns out that a popular hiking group shared one of our videos. So for the summer campaign, I'd like us to feature hikers and other outdoor enthusiasts. Kenji's team has put together a few ideas, and he'll walk us through them in a moment. Before he does, please take a look at the handout in front of you. It breaks down the sales figures by age and region."]],
+"qs":[
+{"q":"What was unexpected about the spring campaign?","o":["The age of many customers","The number of videos produced","The decline in online sales","The cost of advertising"],"x":"原本鎖定大學生，結果近半數買家超過 50 歲，令人意外的是顧客年齡。"},
+{"q":"What does the speaker want to do for the summer campaign?","o":["Target a different audience","Partner with a university","Lower the price of a product","Release a second product"],"x":"feature hikers and other outdoor enthusiasts：改以戶外愛好者為對象。"},
+{"q":"What will listeners probably do next?","o":["Review some data","Watch a video","Listen to Kenji's ideas","Join a hiking group"],"x":"Before he does, please take a look at the handout：先看講義上的銷售數據，之後才輪到 Kenji。題目問的是「接下來」，注意順序。"}]},
+"p5":[
+{"q":"The advertising campaign was ------- successful that the company ran out of stock within a week.","o":["so","such","very","too"],"x":"so + 形容詞 + that。such 後面要接名詞。"},
+{"q":"Sales of the new tablet have exceeded expectations, ------- in urban areas.","o":["particularly","particular","particulars","particularity"],"x":"修飾介系詞片語 in urban areas 用副詞 particularly（尤其）。"},
+{"q":"The marketing team is considering ------- the product under a different name overseas.","o":["releasing","to release","release","released"],"x":"consider + V-ing。"}],
+"read":{"kind":"文章","texts":["Small Batches, Big Demand\n\nWhen Orla Finnegan began selling hot sauce at a weekend market, she printed the labels at home. Six years later, Finnegan's Fire is stocked in more than 400 stores, yet the company still produces no more than 2,000 bottles at a time.\n\nThe decision is deliberate. \"Retailers kept urging us to scale up,\" Finnegan says. \"But larger tanks changed the flavor.\" Instead, she opened a second small kitchen last year and plans a third in the spring.\n\nThe approach carries costs. Each bottle is priced about two dollars above the leading brand, and popular varieties regularly sell out. Finnegan sees the shortages as useful: customers who join the company's waiting list, she notes, are twice as likely to buy again."],
+"qs":[
+{"q":"Why has Finnegan kept production batches small?","o":["To preserve the taste of the sauce","To satisfy requests from retailers","To reduce the price of each bottle","To avoid opening additional kitchens"],"x":"larger tanks changed the flavor：大量生產會改變風味。零售商的要求正好相反，是希望擴大生產。"},
+{"q":"What is suggested about customers on the waiting list?","o":["They tend to become repeat buyers.","They receive a two-dollar discount.","They complain about shortages.","They shop mainly at weekend markets."],"x":"twice as likely to buy again = 較可能回購，即 repeat buyers。"}]},
+"vocab":[["deliberate","刻意的","a deliberate decision"],["enthusiast","愛好者","outdoor enthusiasts"],["exceed","超過","exceed expectations"],["scale up","擴大規模","scale up production"]]},
+
+{"n":7,"theme":"辦公室與設施",
+"p2":[
+{"q":"Where should I leave these boxes of brochures?","o":["Isn't Paulo taking them with him?","He left at five.","For the trade show."],"x":"反問「不是 Paulo 要帶走嗎？」暗示交給他就好，不必另外找地方放。left 是 leave 的過去式陷阱；For the trade show 答的是用途。"},
+{"q":"I can't seem to open the shared folder.","o":["Your access may have expired.","It opens at nine.","I'd prefer the blue one."],"x":"陳述問題，正解「你的權限可能過期了」。opens at nine 是營業時間，一字多義陷阱。"}],
+"talk":{"kind":"對話","title":"Planning an office move","lines":[
+["M","The movers have confirmed for the twentieth. We should tell everyone to have their desks packed by the evening of the nineteenth."],
+["W","Wait, isn't the internet at the new building being installed on the twenty-second? We'd have two days with no connection."],
+["M","You're right, I'd forgotten about that. Could we ask the movers to come later?"],
+["W2","I already checked. They're booked solid until next month. But what if everyone works from home for those two days?"],
+["W","That would solve it. The customer support team would need laptops, though. They only have desktop computers."],
+["W2","We have a dozen spare laptops in the storage room. I'll make sure they're set up before the move."]],
+"qs":[
+{"q":"What problem does the first woman point out?","o":["A service will not be ready in time.","A moving company raised its fee.","A building has too few desks.","Some boxes have gone missing."],"x":"網路 22 日才安裝，搬家是 20 日，所以服務來不及就緒。"},
+{"q":"What do the speakers decide to do?","o":["Have staff work remotely for a short time","Postpone the move until next month","Hire a different moving company","Share space with another office"],"x":"works from home for those two days 改寫為 work remotely for a short time。搬家公司已排滿，無法延後。"},
+{"q":"What does the second woman say she will do?","o":["Prepare some computers","Order additional desks","Call an internet provider","Clear out a storage room"],"x":"她會把備用筆電設定好。storage room 只是筆電存放的地方。"}]},
+"p5":[
+{"q":"The elevators will be out of service ------- routine maintenance is carried out.","o":["while","during","throughout","within"],"x":"後面是完整子句，用連接詞 while。其他三個都是介系詞，接名詞。"},
+{"q":"All visitors are required to wear identification badges ------- while on the premises.","o":["at all times","at one time","in time","from time to time"],"x":"at all times = 隨時、全程，符合「必須」的語意。from time to time 是偶爾。"},
+{"q":"The renovated lobby is far more ------- than the old one, with seating for sixty people.","o":["spacious","spaced","space","spaciously"],"x":"be 動詞後的比較級需要形容詞 spacious（寬敞的）。"}],
+"read":{"kind":"段落填空","texts":["To: Tenants of Alder Tower\nFrom: Building Management\n\nThe parking garage will be closed from Friday, 8 P.M., to Sunday, 6 P.M., so that the surface can be repainted. All vehicles must be removed before the work begins. ---(1)---\n\nDuring the closure, tenants may park free of charge at the Linden Street lot, two blocks to the north. Simply show your building ID to the attendant. We recognize that this may be inconvenient, and we appreciate your ---(2)---."],
+"qs":[
+{"q":"空格 (1) 應填入哪一句？","o":["Any that remain will be towed at the owner's expense.","The new color was chosen by a vote of the tenants.","Monthly parking rates will increase next year.","The attendant is on duty only on weekdays."],"x":"前句要求所有車輛移走，接著說「留下的車會被拖吊，費用由車主負擔」。Any that remain 承接 vehicles，是銜接線索。"},
+{"q":"空格 (2) 應填入","o":["cooperation","generosity","accuracy","participation"],"x":"we appreciate your cooperation = 感謝您的配合，是公告常用結尾。"}]},
+"vocab":[["premises","（公司、店家的）場所","on the premises"],["at the owner's expense","費用由車主負擔","be towed at the owner's expense"],["be booked solid","預約全滿","booked solid until May"],["spare","備用的","a spare laptop"]]}
+]
