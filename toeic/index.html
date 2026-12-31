@@ -9,31 +9,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TOEIC">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#b4c8d4" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#26384a" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#cfdfd0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#24382e" media="(prefers-color-scheme:dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light dark;--mist:#4a6a80;--deep:#36536a;--glow:#e9b949;
-/* 心之微光:低飽和水彩、霧藍、銀杏暖黃 */
---sky:light-dark(#b4c8d4,#26384a);--dusk:light-dark(#f7dfb4,#7d6a58);--isle:light-dark(#6f8c9c,#17232e);--far:light-dark(#9fb8c5,#33485a);--sea:light-dark(#8eabba,#20303e);
---bg:light-dark(#faf6ee,#1a242e);--ink:light-dark(#2c3b48,#f1ece2);--soft:light-dark(#5b6872,#b0bac2);
---line:light-dark(#dcd9d0,#3a4956);--fill:light-dark(#f0ebdf,#24313d);--link:light-dark(#3d6078,#a9c9dc);
---ok:light-dark(#3f6b4c,#9ed3ac);--okbg:light-dark(#e3eddf,#263f35);--no:light-dark(#a0483c,#f0a99c);--nobg:light-dark(#f7e3db,#47302e)}
+:root{color-scheme:light dark;--sage:#466b57;--deep:#345343;--glow:#d98452;--head:light-dark(#cfdfd0,#24382e);
+--bg:light-dark(#f4f7f2,#161d19);--ink:light-dark(#24322b,#e8eee8);--soft:light-dark(#56655c,#a9b8ae);--card:light-dark(#fff,#1d2621);
+--line:light-dark(#d3ddd3,#35443b);--fill:light-dark(#e6ede4,#222d27);--link:light-dark(#38624b,#9fceb2);
+--ok:light-dark(#2f6d47,#8fd6a8);--okbg:light-dark(#d9ebdc,#1d3f2c);--no:light-dark(#a0483c,#f0a99c);--nobg:light-dark(#f7e3db,#47302e)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #ffb400;outline-offset:2px}
 h1,h2,p{margin:0}h2{font-size:20px;line-height:1.3;font-weight:800}
 .w{max-width:640px;margin:auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.hero{background:linear-gradient(var(--sky),var(--dusk));padding:calc(env(safe-area-inset-top) + 24px) 0 0}.hero>svg{display:block;width:100%;height:110px;margin-top:10px}
+.hero{background:var(--head);padding:calc(env(safe-area-inset-top) + 24px) 0 26px}
 .hero h1{font-size:44px;line-height:1.1;font-weight:800}
 .hero .t{font-size:20px;font-weight:600;margin-top:6px}
 .hero ul{list-style:none;margin:20px 0;padding:0;display:grid;gap:6px}
 .hero li{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-bottom:6px}
-.main{display:block;width:100%;min-height:54px;border-radius:27px;background:var(--mist);color:#fff;font-weight:700;font-size:18px;padding:8px 20px}
+.main{display:block;width:100%;min-height:54px;border-radius:27px;background:var(--sage);color:#fff;font-weight:700;font-size:18px;padding:8px 20px}
 .main:disabled{background:var(--fill);color:var(--soft)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:24px;padding-bottom:24px}
 .stats b{display:block;font-size:32px;line-height:1.1;font-weight:800}.stats span{font-size:14px;color:var(--soft)}
@@ -44,16 +42,16 @@ h1,h2,p{margin:0}h2{font-size:20px;line-height:1.3;font-weight:800}
 .st::before{content:"";position:absolute;left:16px;width:8px;top:0;bottom:0;background:var(--c)}
 .st:first-of-type::before{top:50%}.st:last-of-type::before{bottom:50%}
 .st i{position:relative;margin:auto;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
-.st.done{--c:var(--mist)}.st.now{--c:var(--glow)}.st{--c:var(--line)}
-.st.done i{background:var(--mist)}.st.now i{width:34px;height:34px;border-width:8px}
+.st.done{--c:var(--sage)}.st.now{--c:var(--glow)}.st{--c:var(--line)}
+.st.done i{background:var(--sage)}.st.now i{width:34px;height:34px;border-width:8px}
 .st.now b{font-size:19px}.st b{font-weight:600}.st span{color:var(--soft);font-size:15px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:8px}
 .bar>div{display:flex;align-items:center;gap:12px}
 .x{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;flex:none}
-.track{flex:1;display:flex;gap:4px}.track i{flex:1;height:8px;border-radius:4px;background:var(--line)}.track i.on{background:var(--mist)}
+.track{flex:1;display:flex;gap:4px}.track i{flex:1;height:8px;border-radius:4px;background:var(--line)}.track i.on{background:var(--sage)}
 .q{padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .part{color:var(--link);font-weight:700;font-size:15px}.hint{color:var(--soft);font-size:15px;margin-top:2px}
-.player{background:var(--mist);color:#fff;border-radius:20px;padding:18px;margin:16px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px;align-items:center}
+.player{background:var(--sage);color:#fff;border-radius:20px;padding:18px;margin:16px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px;align-items:center}
 .pp{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center}.pp:disabled{opacity:.6}
 .player input{width:100%;height:32px;accent-color:#fff;margin:0}
 .player .tm{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
@@ -61,7 +59,7 @@ h1,h2,p{margin:0}h2{font-size:20px;line-height:1.3;font-weight:800}
 .ctl button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
 .doc{background:var(--fill);border-radius:14px;padding:16px;margin:14px 0;white-space:pre-line;overflow-wrap:break-word;line-height:1.65}
 fieldset{border:0;margin:24px 0 0;padding:0}legend{font-weight:700;font-size:18px;line-height:1.45;padding:0;margin-bottom:10px}
-.o{display:grid;grid-template-columns:28px minmax(0,1fr);width:100%;text-align:left;min-height:50px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;line-height:1.4}
+.o{background:var(--card);display:grid;grid-template-columns:28px minmax(0,1fr);width:100%;text-align:left;min-height:50px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;line-height:1.4}
 .o b{font-weight:800}.o[aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
 .o.ok{background:var(--okbg);border-color:var(--ok);box-shadow:none}.o.no{background:var(--nobg);border-color:var(--no);box-shadow:none}
 .o small{grid-column:2;font-size:14px;font-weight:700}.ok small{color:var(--ok)}.no small{color:var(--no)}.o:disabled{color:inherit;opacity:1;cursor:default}
@@ -89,10 +87,6 @@ const icon={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentC
 pause:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
 x:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
 say:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>'};
-const isle=`<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="gl"><stop stop-color="#fff3cf"/><stop offset=".25" stop-color="#ffdf94" stop-opacity=".75"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient></defs>
-<path fill="var(--far)" d="M-600 84C-300 70-120 76 0 80c50-22 96-24 140 0h140c40-14 80-16 130-2 200-8 400 0 600 6v30H-600z"/><rect x="-600" y="82" width="1600" height="30" fill="var(--sea)"/>
-<path fill="var(--isle)" d="M172 90c22-6 36-30 66-34 32-4 44 20 62 24 16 3 26 6 36 10z"/><path fill="var(--isle)" d="M262 62h16V44l-8-8-8 8z"/><circle cx="270" cy="50" r="46" fill="url(#gl)"/><rect x="267" y="46" width="6" height="8" rx="1" fill="#fff6dc"/>
-<path stroke="#ffe3a3" stroke-width="2.5" stroke-linecap="round" opacity=".8" d="M256 95h28M262 101h17M251 107h36"/></svg>`;
 let D=[], run=null;
 
 /* 每一站拆成 7 個畫面;題目 id = 站號-畫面-第幾題 */
@@ -118,7 +112,7 @@ function home(){
  const sub=!nx&&!cd?`${D.length} 站都做過了，可以複習錯題或重做任一站。`:(today&&!cd?`下一站：第 ${d.n} 站 `:'')+d.theme;
  app.innerHTML=`<div class="hero"><div class="w"><h1>${title}</h1><p class="t">${esc(sub)}</p>
  <ul><li><span>聽力</span><span>5 題</span></li><li><span>閱讀</span><span>5 題</span></li><li><span>單字</span><span>4 個</span></li></ul>
- <button class="main" id="go">${cd?'繼續作答':!nx?'從第 1 站重做':today?'再做一站':'開始今天的練習'}</button></div>${isle}</div>
+ <button class="main" id="go">${cd?'繼續作答':!nx?'從第 1 站重做':today?'再做一站':'開始今天的練習'}</button></div></div>
  <div class="w"><div class="stats"><div><b>${streak()}</b><span>連續天數</span></div><div><b>${pct('L')}</b><span>聽力答對率</span></div><div><b>${pct('R')}</b><span>閱讀答對率</span></div></div>
  <button class="row" id="rev" ${wn?'':'disabled'}><span>錯題複習<small>${wn?'同一題連續答對 2 次就會移出':'目前沒有錯題'}</small></span><span>${wn} 題</span></button>
  ${navigator.standalone||matchMedia('(display-mode:standalone)').matches||S.tip?'':`<div class="tip"><b>放到 iPhone 主畫面</b><br>用 Safari 開啟本頁，點「分享」，再選「加入主畫面」。請先加入再開始練習，紀錄會存在主畫面的 App 裡。<br><button id="tip">知道了</button></div>`}
@@ -205,7 +199,7 @@ function finish(){
  for(const s of run.steps)s.ids.forEach((id,k)=>{if(run.ans[id]===s.qs[k].a)r[s.L?'L':'R']++});
  S.done[d.n]=r;S.log[day()]=1;S.cur=null;save();
  const miss=10-r.L-r.R;
- app.innerHTML=`<div class="hero"><div class="w"><h1>答對 ${r.L+r.R} / 10</h1><p class="t">第 ${d.n} 站　${esc(d.theme)}</p><ul><li><span>聽力</span><span>${r.L} / 5</span></li><li><span>閱讀</span><span>${r.R} / 5</span></li></ul><p>${miss?`${miss} 題答錯，已放進錯題複習。`:'全部答對。'}</p></div>${isle}</div>
+ app.innerHTML=`<div class="hero"><div class="w"><h1>答對 ${r.L+r.R} / 10</h1><p class="t">第 ${d.n} 站　${esc(d.theme)}</p><ul><li><span>聽力</span><span>${r.L} / 5</span></li><li><span>閱讀</span><span>${r.R} / 5</span></li></ul><p>${miss?`${miss} 題答錯，已放進錯題複習。`:'全部答對。'}</p></div></div>
  <div class="w q" style="padding-top:26px"><h2>本站單字</h2><p class="hint">點一下聽發音</p>${d.vocab.map((v,k)=>`<button class="word" data-k="${k}">${icon.say}<span><b lang="en">${esc(v[0])}</b>　${esc(v[1])}<small lang="en">${esc(v[2])}</small></span></button>`).join('')}</div>
  <div class="foot"><div class="w"><button class="main" id="hm">回首頁</button></div></div>`;
  document.getElementById('hm').onclick=home;
